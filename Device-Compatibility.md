@@ -94,7 +94,7 @@ transport (play / stop / rewind) over AV/C from the app's **DV Capture** view.
 
 | Device | Status | Verified by | Notes |
 |---|---|---|---|
-| Panasonic MiniDV camcorder | Capture works | Contributor ([@hoffmabc](https://github.com/hoffmabc)) | Over FireWire 400 on macOS 26; tape transport control confirmed |
+| Panasonic MiniDV camcorder | Capture works | Contributor ([@hoffmabc](https://github.com/hoffmabc))<br>Hardening ([@gdemontalivet](https://github.com/gdemontalivet)) | Over FireWire 400 on macOS 26; tape transport control confirmed |
 
 Both SPH=0 streams (consumer camcorders, timestamp in CIP.SYT) and SPH=1 (per-block
 source packet header) are handled. Reports from other camcorders — especially NTSC
