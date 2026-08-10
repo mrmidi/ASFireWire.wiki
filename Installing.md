@@ -32,41 +32,33 @@ To build and sign it yourself instead, see **[[Building and Signing|Building-and
 - An Apple Silicon Mac running macOS 26 (Tahoe)
 - An Apple Thunderbolt-to-FireWire adapter
 
-## Steps
+### Installation Steps
 
-1. **Download** `ASFW-<version>-adhoc.zip` from the
-   [Releases](https://github.com/mrmidi/ASFireWire/releases) page and unzip it.
-
-2. **Remove the quarantine flag.** Gatekeeper quarantines downloaded apps:
-   ```bash
-   xattr -dr com.apple.quarantine ASFW.app
+1. **Disable SIP** via Recovery mode (hold power button → Options → Terminal):
    ```
-
-3. **Disable SIP.** See Apple's guide on
-   [disabling and enabling System Integrity Protection](https://developer.apple.com/documentation/security/disabling-and-enabling-system-integrity-protection).
-   Shut down, then boot into [Recovery](https://support.apple.com/en-us/102518) (hold the
-   power button until "Loading startup options" appears → **Options** → open **Terminal**),
-   and run:
-   ```bash
    csrutil disable
    ```
-   Reboot back into macOS. Confirm with `csrutil status` (should report disabled).
+   Reboot and confirm with `csrutil status`.
 
-4. **Enable system-extension developer mode.** Runtime toggle, no reboot; requires SIP
-   already off:
-   ```bash
-   systemextensionsctl developer on
+2. **Download** `ASFW-<version>.zip` from the Releases page and extract it.
+
+3. **Run the installer** from the extracted folder:
    ```
+   cd ASFW-<version>
+   ./install.sh
+   ```
+   The script checks SIP, enables system-extension developer mode, removes
+   the quarantine flag, ad-hoc signs the dext and app, copies the app to
+   /Applications, and opens it.
 
-5. **Install the driver.** Move `ASFW.app` to **`/Applications`**, open it, and use its
-   **Install** button. Approve the extension in **System Settings → General → Login Items
-   & Extensions** when prompted.
+4. **Click Install** in the app and approve the extension in System Settings.
 
-6. **Verify** the driver is active:
-   ```bash
+5. **Verify:**
+   ```
    systemextensionsctl list
    ```
-   You should see `net.mrmidi.ASFW.ASFWDriver` marked `[activated enabled]`.
+   Look for `net.mrmidi.ASFW.ASFWDriver` marked `[activated enabled]`.
+
 
 ## Uninstall / revert
 
