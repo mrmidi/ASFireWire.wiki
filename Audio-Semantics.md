@@ -46,6 +46,53 @@ The goal is **truthful projection**.  The model describes what the device is
 doing now—not what happens to be convenient for a driver API or an attractive
 UI.
 
+## Reading a semantic graph
+
+This simplified Duet graph shows the difference between an endpoint, a port,
+a fixed link, a router and a mixer.  Boxes are nodes; labelled edge endpoints
+are ports.  The same shape applies to larger devices without making their
+physical panel order an assumption about wire order.
+
+```mermaid
+flowchart LR
+    subgraph PhysicalInputs[Physical input endpoint]
+        mic1([Mic/XLR 1 port])
+        inst1([Instrument 1 port])
+        mic2([Mic/XLR 2 port])
+        inst2([Instrument 2 port])
+    end
+
+    inputRouter{{Input router}}
+    inputStage[Input processor]
+    hostCapture([Host capture endpoint])
+    hostPlayback([Host playback endpoint])
+    cueMixer[(Cue mixer)]
+    outputRouter{{Output router}}
+    outputStage[Output processor]
+    mainOut([Main output ports])
+    phones([Headphone ports])
+
+    mic1 -->|legal route| inputRouter
+    inst1 -->|legal route| inputRouter
+    mic2 -->|legal route| inputRouter
+    inst2 -->|legal route| inputRouter
+    inputRouter -->|fixed link| inputStage
+    inputStage -->|fixed link| hostCapture
+    inputStage -->|fixed link| cueMixer
+    hostPlayback -->|fixed link| cueMixer
+    cueMixer -->|fixed link| outputRouter
+    hostPlayback -->|fixed link| outputRouter
+    outputRouter -->|selected route| outputStage
+    outputStage -->|fixed link| mainOut
+    outputStage -->|fixed link| phones
+```
+
+A node says that an object exists.  A port says where signal enters or leaves
+that object.  A fixed link says the connection always exists.  A router says a
+choice has to be made; its route bundles describe choices which the hardware
+must make together.  The stream plan separately binds the host ports to actual
+FireWire stream channels and AM824 slots.
+
 ## The semantic contract
 
 The current driver/UI seam is
@@ -154,6 +201,23 @@ one stereo **DAW Playback** source.  It must not show a `DAW L` strip and a
 `DAW R` strip that each contain a second L/R pair; that would be a UI-generated
 topology which the hardware does not have.
 
+The crosspoint model deliberately preserves even the controls which are not the
+main stereo faders.  In this example, the primary and crossfeed sends are four
+separate graph edges, each with its own level parameter:
+
+```mermaid
+flowchart LR
+    inputL([Input monitor L]) -->|Crosspoint 1: primary gain| mixL([Cue mix L])
+    inputR([Input monitor R]) -->|Crosspoint 6: primary gain| mixR([Cue mix R])
+    inputL -->|Crosspoint 5: crossfeed/routing gain| mixR
+    inputR -->|Crosspoint 2: crossfeed/routing gain| mixL
+
+    dawL([DAW playback L]) -->|Crosspoint 3: primary gain| mixL
+    dawR([DAW playback R]) -->|Crosspoint 8: primary gain| mixR
+    dawL -->|Crosspoint 7: crossfeed/routing gain| mixR
+    dawR -->|Crosspoint 4: crossfeed/routing gain| mixL
+```
+
 ### Parameters
 
 A parameter describes a settable value in semantic units:
@@ -234,6 +298,26 @@ revision and publish replacement structure before accepting state against it.
 For rate-dependent FireWire streams, validate the packet cadence at 44.1 kHz as
 well as 48 kHz and multiplied rates; a 48 kHz packetizer is not an oracle for
 all modes.
+
+The revision is the fence which stops the app from combining structure from one
+configuration with controls or meters from another:
+
+```mermaid
+sequenceDiagram
+    participant HW as Hardware
+    participant Driver as Driver/profile resolver
+    participant ADK as AudioDriverKit
+    participant UI as Console
+
+    UI->>Driver: Request rate/mode
+    Driver->>HW: Apply native configuration
+    HW-->>Driver: Confirm active configuration
+    Driver->>Driver: Resolve stream plan + topology revision N+1
+    Driver->>ADK: Publish matching format/streams
+    UI->>Driver: Read topology, controls and meters
+    Driver-->>UI: Only snapshots carrying revision N+1
+    UI->>UI: Render one committed reality
+```
 
 ## What belongs where
 
@@ -337,10 +421,25 @@ know which verified crosspoints form a useful console strip.
 
 Before calling a semantic integration ready:
 
+- [ ] Inspect the relevant local Linux/FFADO/userspace reference **first**,
+      before adding any wire-visible behavior. Identify the family discovery,
+      stream-format, channel-position and control paths that may apply; then
+      write down which conclusions are reference-backed and which remain device
+      hypotheses.
 - [ ] Capture the device facts: ports, stream geometry, rate/mode changes,
-      routing, controls, meters and physical channel map.
-- [ ] Inspect the relevant local Linux/FFADO/userspace reference before adding
-      wire-visible behavior; use it for behavior, never copied implementation.
+      routing, controls, meters and physical channel map. A packet analyser is
+      the best friend here: isolate one physical or host channel at a time,
+      capture both directions, and record the active stream channel/AM824 slot,
+      packet cadence, transaction direction and the physical result. Repeat at
+      every claimed rate/mode—especially 44.1 kHz and multiplied rates.
+
+      If an external analyser is unavailable, use ASFW's internal async/FCP
+      inspection and capture facilities. When an agent is operating the local
+      driver, use the **ASFW MCP Control Plane**: start with its health/summary
+      reads, inspect driver-held logs and protocol state in small targeted
+      queries, and preserve the current bus generation. Do not run broad
+      control/discovery reads during an active audio endurance run; they are
+      real FireWire traffic and can perturb the result.
 - [ ] Keep native commands and byte encoding below the semantic boundary.
 - [ ] Give every parameter a proven unit, domain, target and state origin.
 - [ ] Represent only legal routing: fixed links for fixed paths, route bundles
@@ -384,5 +483,4 @@ real audio, stereo-link behavior and final meter scaling/response.
 - [AUAA design document](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/AUAA.md)
 - [Audio backend controls](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_BACKENDS_CONTROLS.md)
 - [Hardware integration draft](https://github.com/mrmidi/ASFireWire/blob/main/documentation/HARDWARE_AUDIO_INTEGRATION_DRAFT.md)
-- [TerraTec Phase 88 topology research](https://github.com/mrmidi/ASFireWire/blob/main/documentation/TERRATEC_TOPOLOGY_RESEARCH.md)
 - [[Device Compatibility|Device-Compatibility]]

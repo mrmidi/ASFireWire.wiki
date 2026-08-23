@@ -34,6 +34,7 @@ Provenance labels used below:
 | Apogee Duet FireWire | OXFW | Works | Maintainer | |
 | Terratec PHASE 88 Rack | BeBoB | Works | Maintainer | |
 | Focusrite Saffire Pro 24 DSP | DICE / TCAT | Works | Maintainer | |
+| M-Audio FireWire 1814 | BeBoB / special firmware | Works, under tuning | Maintainer | Real-hardware validation is ongoing. The special-firmware stream path, configuration-aware map and hardware console are implemented; not every rate, digital mode and front-panel behavior has been exhausted yet. |
 | PreSonus StudioLive 16.0.2 | DICE / TCAT | Works | Contributor ([@klochowicz](https://github.com/klochowicz)) | Full duplex 16-in / 16-out |
 | Midas Venice F32 | DICE / TCAT | Works | Contributor ([@alicankaralar](https://github.com/alicankaralar)) | Multi-stream DICE — two isoch streams per direction, 32×32 full duplex, 44.1 and 48 kHz, live host-driven rate switching |
 
@@ -43,6 +44,10 @@ Provenance labels used below:
 |---|---|---|---|
 | Focusrite Saffire Pro 14 | DICE / TCAT | — | Enabled in tree; testing wanted |
 | Focusrite Saffire Pro 24 | DICE / TCAT | — | Enabled in tree; the **DSP** variant is maintainer-tested, the plain Pro 24 is not |
+| Focusrite Liquid Saffire 56 | DICE / TCAT | — | Enabled in tree with device-reported stream geometry. The known firmware variants and their full audio/control behavior still need real-hardware validation. |
+| M-Audio ProjectMix I/O | BeBoB / special firmware | — | Enabled in tree through the shared 1814 special-firmware path. It has **not** been run on hardware; its 96 kHz ceiling, MIDI-port differences, latency and all physical routing require validation. |
+| Midas Venice F16 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 16-channel geometry. No real-hardware validation yet. |
+| Midas Venice F24 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 24-channel geometry. No real-hardware validation yet. |
 | Weiss INT202 | DICE / TCAT | — | Enabled in tree, **never run against real hardware**. Uses the DICE 2-channel stream layout. Its capture section stays operationally duplex but is deliberately hidden from CoreAudio by runtime policy, so it presents as playback-only |
 | Weiss INT203 | DICE / TCAT | — | As INT202 — enabled, unverified |
 
@@ -61,7 +66,6 @@ hardware — a wrong channel count means the device never locks to the stream.
 | Focusrite Saffire Pro 26 | Stream layout not captured |
 | Focusrite Saffire Pro 40 | Stream layout not captured |
 | Focusrite Saffire Pro 40 TCD3070 | Stream layout not captured |
-| Focusrite Liquid Saffire 56 | Stream layout not captured |
 | PreSonus StudioLive 16.4.2 | FireWire channel count differs from the 16.0.2 |
 | PreSonus StudioLive 24.4.2 | FireWire channel count differs from the 16.0.2 |
 | PreSonus StudioLive 32.4.2 | FireWire channel count differs from the 16.0.2 |
