@@ -27,8 +27,7 @@ macOS Tahoe (26).
 | What's supported in tree | [README § Hardware compatibility](https://github.com/mrmidi/ASFireWire/blob/main/README.md#hardware-compatibility) |
 | How to collect logs | **[[Logging]]** · [README § Collecting logs](https://github.com/mrmidi/ASFireWire/blob/main/README.md#collecting-logs) |
 | What changed | [CHANGELOG.md](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
-| Architecture and internals | [CLAUDE.md](https://github.com/mrmidi/ASFireWire/blob/main/CLAUDE.md) · [DeepWiki](https://deepwiki.com/mrmidi/ASFireWire) |
-| How the driver models audio hardware | **[[Audio semantics and hardware topology|Audio-Semantics]]** |
+| Development and architecture | **[[Development]]** · [DeepWiki](https://deepwiki.com/mrmidi/ASFireWire) |
 
 > [!NOTE]
 > These pages describe the **latest release**. If you are running an older build and
