@@ -75,20 +75,10 @@ request is asynchronous and can take a few seconds while awaiting approval.
 
 ## Boot problems
 
-> [!CAUTION]
-> **Trouble booting after re-enabling SIP.** With SIP on, AMFI refuses to launch the
-> ad-hoc-signed dext. This is expected to be a silent no-load, but SIP-on behaviour has
-> not been verified on hardware — so if the machine will not boot cleanly after you
-> re-enabled SIP with the extension still installed, recover as follows.
->
-> Recovery:
-> 1. Boot into Recovery (hold the power button → **Options** → **Terminal**)
-> 2. `csrutil disable`
-> 3. Boot normally
-> 4. `systemextensionsctl uninstall - net.mrmidi.ASFW.ASFWDriver`
-> 5. `csrutil enable`
->
-> Always uninstall the extension **before** re-enabling SIP.
+If the Mac does not boot normally after a change, boot into Recovery (hold the power
+button → **Options** → **Terminal**) and use the standard recovery procedure for the
+current macOS installation. Do not delete files from `/Library/SystemExtensions`
+manually.
 
 ---
 

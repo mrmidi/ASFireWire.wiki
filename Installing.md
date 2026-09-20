@@ -5,10 +5,10 @@
 > and something here does not match, check the release notes for that tag — the procedure
 > can change between versions.
 
-Tagged [releases](https://github.com/mrmidi/ASFireWire/releases) attach a prebuilt
-`ASFW.app`. This build is **ad-hoc signed and NOT notarized**, so it can only be loaded
-on a machine with System Integrity Protection (SIP) disabled. It is intended for
-experimental testing only — not general use.
+Tagged [releases](https://github.com/mrmidi/ASFireWire/releases) attach an unsigned
+`ASFW-<version>.zip`. It contains `ASFW.app`, `install.sh`, and the entitlement
+resources used by the installer. Signing happens on your Mac, not in GitHub Actions.
+The build is intended for experimental testing only — not general use.
 
 To build and sign it yourself instead, see **[[Building and Signing|Building-and-Signing]]**.
 
@@ -18,52 +18,51 @@ To build and sign it yourself instead, see **[[Building and Signing|Building-and
 > when you are done. The build is unsigned/un-notarized and provided as-is; run it only
 > if you understand and accept that.
 
-> [!CAUTION]
-> **Uninstall the extension _before_ re-enabling SIP.** With SIP back on, AMFI refuses to
-> launch the ad-hoc-signed dext at every boot. That is expected to be a silent no-load,
-> but it has **not been verified on hardware with SIP enabled** — don't leave the
-> extension installed in a state where it can never launch.
->
-> Recovery, should a boot problem ever occur: Recovery → `csrutil disable` → boot →
-> `systemextensionsctl uninstall - net.mrmidi.ASFW.ASFWDriver` → `csrutil enable`.
-
 ## Requirements
 
 - An Apple Silicon Mac running macOS 26 (Tahoe)
 - An Apple Thunderbolt-to-FireWire adapter
+- A release ZIP extracted on the Mac where the driver will be installed
 
 ### Installation Steps
 
-1. **Disable SIP** via Recovery mode (hold power button → Options → Terminal):
-   ```
+1. **Disable SIP.** `install.sh` refuses to run with SIP on, so this comes first.
+   Shut down, boot into [Recovery](https://support.apple.com/en-us/102518) (hold the
+   power button until "Loading startup options" appears → **Options** → open
+   **Terminal**), and run:
+   ```bash
    csrutil disable
    ```
-   Reboot and confirm with `csrutil status`.
+   Reboot back into macOS and confirm with `csrutil status`. See Apple's guide on
+   [disabling and enabling System Integrity Protection](https://developer.apple.com/documentation/security/disabling-and-enabling-system-integrity-protection).
 
-2. **Download** `ASFW-<version>.zip` from the Releases page and extract it.
+2. **Download** `ASFW-<version>.zip` from the
+   [Releases](https://github.com/mrmidi/ASFireWire/releases) page and extract it.
 
 3. **Run the installer** from the extracted folder:
-   ```
+   ```bash
    cd ASFW-<version>
+   chmod +x install.sh
    ./install.sh
    ```
-   The script checks SIP, enables system-extension developer mode, removes
-   the quarantine flag, ad-hoc signs the dext and app, copies the app to
-   /Applications, and opens it.
+   It checks SIP, enables system-extension developer mode, removes the download
+   quarantine, ad-hoc signs the dext first and the app second, verifies the embedded
+   entitlements, copies the signed app to **`/Applications`**, and opens it. No Apple
+   Developer account or provisioning profile is needed. The script asks before replacing
+   an existing `ASFW.app`.
 
-4. **Click Install** in the app and approve the extension in System Settings.
+4. **Click Install** in the app and approve the extension in **System Settings → General
+   → Login Items & Extensions** when prompted.
 
-5. **Verify:**
-   ```
+5. **Verify** the driver is active:
+   ```bash
    systemextensionsctl list
    ```
    Look for `net.mrmidi.ASFW.ASFWDriver` marked `[activated enabled]`.
 
-
 ## Uninstall / revert
 
-Remove the extension via the app, or manually (ad-hoc builds have no team ID, hence
-the `-`):
+Remove the extension via the app, or manually:
 
 ```bash
 systemextensionsctl uninstall - net.mrmidi.ASFW.ASFWDriver
@@ -81,14 +80,14 @@ Then re-enable SIP from Recovery with `csrutil enable`.
 More symptoms and workarounds on **[[Troubleshooting]]**.
 
 **`Missing entitlement com.apple.developer.system-extension.install`**
-The build was not signed with its entitlements embedded. That is a packaging bug in the
-release, not something to fix on your machine — please
-[open an issue](https://github.com/mrmidi/ASFireWire/issues) rather than changing
-boot-args.
+The app was not signed with the checked-in app entitlement file, or it was not installed
+through `install.sh`. Run the installer again from the complete extracted release bundle.
+Do not work around this with boot-args.
 
 **The extension does not appear in `systemextensionsctl list`**
 Confirm `csrutil status` reports disabled and that `systemextensionsctl developer on` was
 run *after* SIP was disabled. Both are required.
 
 **The app was not moved to `/Applications`**
-Move it there and reinstall. Running it from `~/Downloads` is not a supported layout.
+Run `install.sh` from the extracted release directory. Running the unsigned app directly
+from `~/Downloads` is not a supported layout.

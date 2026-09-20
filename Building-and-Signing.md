@@ -7,7 +7,6 @@ For installing a prebuilt release instead, see **[[Installing]]**.
 - Xcode with the macOS 26 (Tahoe) SDK
 - [Homebrew](https://brew.sh)
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
-- Free Apple Developer account
 
 `ASFW.xcodeproj` is generated from
 [`project.yml`](https://github.com/mrmidi/ASFireWire/blob/main/project.yml) and is
@@ -52,11 +51,12 @@ Or use Xcode to build `ASFW.xcodeproj`
 DriverKit entitlements are policy-controlled by Apple. A paid Apple Developer
 membership alone does not guarantee access to restricted entitlements.
 
-The repository's local and test-release workflow does not use a provisioning profile.
-`build.sh` produces an unsigned bundle, and `sign.sh` ad-hoc signs it with the
-entitlement plists stored in the repository. This is separate from Apple's
-provisioned-signing path. The ad-hoc workflow is intended for experimental testing
-and requires SIP to remain disabled together with system-extension developer mode.
+`build.sh` produces an unsigned bundle. For source-tree development with SIP disabled,
+`sign.sh` can still ad-hoc sign that bundle with the entitlement plists stored in the
+repository. Tagged release ZIPs use a different path: they contain `install.sh` and
+the same entitlement resources, and the tester's Mac performs the ad-hoc signing
+locally. Neither path needs a provisioning profile or Apple Developer account. See
+**[[Installing]]** for that user-facing workflow.
 
 ## Sign the build
 
@@ -108,7 +108,7 @@ the result with:
 systemextensionsctl list
 ```
 
-Uninstall the extension before re-enabling SIP. Do not delete files from
+Re-enable SIP from Recovery when you are finished testing. Do not delete files from
 `/Library/SystemExtensions` manually.
 
 ## Running the tests
