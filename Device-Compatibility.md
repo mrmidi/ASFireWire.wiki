@@ -34,9 +34,22 @@ Provenance labels used below:
 | Apogee Duet FireWire | OXFW | Works | Maintainer | |
 | Terratec PHASE 88 Rack | BeBoB | Works | Maintainer | |
 | Focusrite Saffire Pro 24 DSP | DICE / TCAT | Works | Maintainer | |
-| M-Audio FireWire 1814 | BeBoB / special firmware | Works, under tuning | Maintainer | Real-hardware validation is ongoing. The special-firmware stream path, configuration-aware map and hardware console are implemented; not every rate, digital mode and front-panel behavior has been exhausted yet. |
+| M-Audio FireWire 1814 | BeBoB / special firmware | Works, under tuning — **development branch only** | Maintainer | Plays and captures on real hardware. The special-firmware stream path, configuration-aware map and hardware console are implemented; not every rate, digital mode and front-panel behavior has been exhausted yet. **This work lives on a development branch and is not in the released driver** — the 1814 is recognized but not audio-enabled in a release build |
 | PreSonus StudioLive 16.0.2 | DICE / TCAT | Works | Contributor ([@klochowicz](https://github.com/klochowicz)) | Full duplex 16-in / 16-out |
 | Midas Venice F32 | DICE / TCAT | Works | Contributor ([@alicankaralar](https://github.com/alicankaralar)) | Multi-stream DICE — two isoch streams per direction, 32×32 full duplex, 44.1 and 48 kHz, live host-driven rate switching |
+| Focusrite Saffire Pro 40 (original, TCD2220) | DICE / TCAT | Works | Contributor ([@evan-luther](https://github.com/evan-luther)) | 20×20 full duplex at 48 kHz, on a MacBook Pro and an iMac. Multi-stream DICE — asymmetric 12+8 playback, 10+10 capture. **Original TCD2220 revision only** — see the note below on the TCD3070 |
+
+> [!CAUTION]
+> **MOTU and Mackie need re-validation after the current audio-engine work.**
+> The payload-encoding and presentation-timing paths now sit behind new interfaces and
+> MOTU has been migrated onto them — its wire framing, its per-block
+> source-packet-header timing and its receive decode all moved. Mackie shares that same
+> receive decode path, so it is exposed to the same changes even though nothing
+> Mackie-specific was edited. None of it has run against either family's hardware.
+>
+> Neither family is maintainer-owned hardware, so a regression in either would not be
+> caught locally. **If you own a MOTU or a Mackie interface, a test report against the
+> next release is the most useful thing you can send.**
 
 ### Supported in tree, not yet confirmed on hardware
 
@@ -44,10 +57,14 @@ Provenance labels used below:
 |---|---|---|---|
 | Focusrite Saffire Pro 14 | DICE / TCAT | — | Enabled in tree; testing wanted |
 | Focusrite Saffire Pro 24 | DICE / TCAT | — | Enabled in tree; the **DSP** variant is maintainer-tested, the plain Pro 24 is not |
-| Focusrite Liquid Saffire 56 | DICE / TCAT | — | Enabled in tree with device-reported stream geometry. The known firmware variants and their full audio/control behavior still need real-hardware validation. |
-| M-Audio ProjectMix I/O | BeBoB / special firmware | — | Enabled in tree through the shared 1814 special-firmware path. It has **not** been run on hardware; its 96 kHz ceiling, MIDI-port differences, latency and all physical routing require validation. |
+| MOTU 828mkII | MOTU protocol v2 | Contributors ([@deweydb](https://github.com/deweydb), [@Dreambrother7](https://github.com/Dreambrother7)) | Vendor register protocol, not AV/C or DICE — 3-byte PCM chunks behind a per-block source packet header, device DBS and SYT both unusable. Built on Jonathan Woodward's wire/codec layer, which [@deweydb](https://github.com/deweydb) derived his work from and forward-ported. Support landed in [#114](https://github.com/mrmidi/ASFireWire/pull/114); streaming additionally needed [#118](https://github.com/mrmidi/ASFireWire/pull/118), since a two-node bus with a non-contending peer has no IRM to allocate channels. The 828mkII's Config ROM was captured from a real unit, but **no audio-verified report is on record** |
+| MOTU UltraLite | MOTU protocol v2 | Contributors ([@deweydb](https://github.com/deweydb), [@Dreambrother7](https://github.com/Dreambrother7)) | Same chunk layout as the 828mkII; differs only in a fetching-mode write. Enabled by inference from that shared layout, not from a capture of its own |
+| Mackie Onyx 400F | Echo Fireworks | Contributor ([@ottendorfcipher](https://github.com/ottendorfcipher)) | EFC control plane on the AV/C+CMP base; static 10×10 geometry gated on the device's HWINFO. Added in [#107](https://github.com/mrmidi/ASFireWire/pull/107). **Never run against real hardware** |
+| Mackie Onyx-i series (Oxford run) | OXFW / AV/C | Contributor ([@ottendorfcipher](https://github.com/ottendorfcipher)) | Identity and stream-format **captured** from a live **Onyx 820i** — that capture is what the profile is built on, but it is not an audio-verified result. The Onyx-i models share one identity (`0x081216`) and are told apart by reported geometry |
+| Alesis MultiMix FireWire (8 / 12 / 16) | DICE / TCAT | — | All three publish the same vendor/model (`0x000595` / `0x000000`), so one row serves the range and the variant is told apart by reported geometry. A register dump from a **12-input unit** was contributed and is pinned as a test fixture; no streaming run yet. libffado clamps playback to one stream for the MultiMix **16** specifically — the contributed unit does not need that clamp, and the 16 is the untested case |
+| PreSonus StudioLive 24.4.2 | DICE / TCAT | — | Enabled from a contributed register capture (asymmetric playback, 16 + 10). Profile landed in [#122](https://github.com/mrmidi/ASFireWire/pull/122), protocol wiring in [#124](https://github.com/mrmidi/ASFireWire/pull/124). Geometry is attested against the hardware it was dumped from; no streaming result recorded here yet |
 | Midas Venice F16 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 16-channel geometry. No real-hardware validation yet. |
-| Midas Venice F24 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 24-channel geometry. No real-hardware validation yet. |
+| Midas Venice F24 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 24-channel geometry. **A tester has one and it does not publish to CoreAudio yet** — see the note below. |
 | Weiss INT202 | DICE / TCAT | — | Enabled in tree, **never run against real hardware**. Uses the DICE 2-channel stream layout. Its capture section stays operationally duplex but is deliberately hidden from CoreAudio by runtime policy, so it presents as playback-only |
 | Weiss INT203 | DICE / TCAT | — | As INT202 — enabled, unverified |
 
@@ -55,6 +72,23 @@ Provenance labels used below:
 > The Weiss INT202/INT203 profiles are the highest-value untested devices in the tree.
 > They are wired up and will attempt to stream, but nobody has ever connected one. If you
 > own either, a single test report would be genuinely valuable — including a failure.
+
+> [!IMPORTANT]
+> **Saffire Pro 40 — the two revisions are not the same device.** The row above covers the
+> **original** Pro 40 only. The later **TCD3070** revision carries a different chip and has
+> no TCAT protocol extension, so the usual discovery path cannot read its stream format at
+> all; it needs a supplied, rate-mode-keyed table instead (Linux does exactly this in
+> `dice-focusrite.c`). It stays recognized-only until someone captures one. If you own a
+> Pro 40, the revision matters — please say which in any report.
+
+> [!WARNING]
+> **Midas Venice F24 — known not working.** The profile and geometry are correct (the F24's
+> 16 + 8 layout is pinned from a real register dump), but on a two-node Thunderbolt bus the
+> device advertises S400 in its Self-ID and then acknowledges nothing at that speed. The
+> DICE section read times out and the device never reaches CoreAudio, while the app's
+> standalone DICE Report — which transmits at the slower compatibility default — reads the
+> same registers fine. A fix that clamps the advertised link speed with observed evidence
+> is written and tested but not yet released.
 
 ### Recognized but not enabled
 
@@ -64,11 +98,19 @@ hardware — a wrong channel count means the device never locks to the stream.
 | Device | Why not enabled |
 |---|---|
 | Focusrite Saffire Pro 26 | Stream layout not captured |
-| Focusrite Saffire Pro 40 | Stream layout not captured |
-| Focusrite Saffire Pro 40 TCD3070 | Stream layout not captured |
+| Focusrite Saffire Pro 40 TCD3070 | Different chip from the original Pro 40, and it has no TCAT extension — its stream format needs a supplied rate-mode table, not a register read |
+| Focusrite Liquid Saffire 56 | Identity known; profile work not landed |
 | PreSonus StudioLive 16.4.2 | FireWire channel count differs from the 16.0.2 |
-| PreSonus StudioLive 24.4.2 | FireWire channel count differs from the 16.0.2 |
 | PreSonus StudioLive 32.4.2 | FireWire channel count differs from the 16.0.2 |
+| Alesis iO14 / iO26 | Identity known; stream layout not captured |
+| M-Audio FireWire 1814 | Audio enablement lives on a development branch; a release build recognizes it only — see the row above |
+| M-Audio ProjectMix I/O | Same development-branch special-firmware path as the 1814. Its hardware status is not recorded here — if you have run one, please report |
+| MOTU 896HD | Chunk layout not confirmed against hardware |
+| MOTU Traveler | Chunk layout not confirmed against hardware |
+| MOTU 8pre | Chunk layout not confirmed against hardware |
+| Mackie Onyx 1640i (both runs) | Identity known; geometry not captured |
+| Mackie Onyx Blackbird | Identity known; geometry not captured |
+| Mackie Onyx 1200F | Identity known; geometry not captured |
 | Weiss ADC2 | Identity known; needs a verified stream/clock trace |
 | Weiss Vesta | Identity known; needs a verified stream/clock trace |
 | Weiss DAC2 / Minerva | Identity known; needs a verified stream/clock trace |
@@ -122,7 +164,7 @@ Tracked as feature requests, not currently implemented:
 |---|---|
 | RATOC FR1SX FireWire-to-SCSI converter | [#44](https://github.com/mrmidi/ASFireWire/issues/44) |
 | iPod (FireWire) | [#34](https://github.com/mrmidi/ASFireWire/issues/34) |
-| MOTU (v2) and Tascam protocol families | [#81](https://github.com/mrmidi/ASFireWire/issues/81) |
+| Tascam protocol family | [#81](https://github.com/mrmidi/ASFireWire/issues/81) — the MOTU half of this issue is done; see the 828mkII and UltraLite rows above |
 
 ---
 
@@ -130,7 +172,7 @@ Tracked as feature requests, not currently implemented:
 
 Include:
 
-1. **Release tag** you tested (e.g. `v0.2.0-audio`)
+1. **Release tag** you tested (e.g. `v0.3.1`)
 2. **Mac model and macOS version**
 3. **FireWire chain** — adapters or card, in order
 4. **Result**, specifically — vague "partial" isn't actionable:
