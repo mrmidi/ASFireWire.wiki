@@ -6,7 +6,7 @@ useful data.
 
 ## What to include
 
-- **ASFireWire version** — the release tag you installed (e.g. `v0.3.1`)
+- **ASFireWire version** — the release tag you installed (e.g. `v0.3.1`), or the commit if built from source
 - **Mac model and macOS version**
 - **FireWire hardware** — the full chain (e.g. Thunderbolt 3 → TB2 adapter → TB2-to-FireWire
   800 adapter), or the PCIe OHCI card

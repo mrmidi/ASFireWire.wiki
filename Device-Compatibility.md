@@ -1,8 +1,12 @@
 # Device compatibility
 
-What is known to work, and who verified it. Statuses come from the
-[README](https://github.com/mrmidi/ASFireWire/blob/main/README.md) plus reports from
-contributors.
+What is known to work, and who verified it. **In tree** below means current `main`;
+hardware results are labeled with their tested build when that matters. Check the
+release tag you installed: `v0.3.0` predates the M-Audio support and later bus fixes.
+The page combines the
+[README](https://github.com/mrmidi/ASFireWire/blob/main/README.md),
+contributor reports, and maintainer hardware results. An enabled profile is not, by
+itself, a verified audio result.
 
 **Please add a row if you test something.** A report of hardware *not* working is as
 useful as one that does — see [[Reporting Issues|Reporting-Issues]].
@@ -20,7 +24,7 @@ Provenance labels used below:
 
 | Adapter | Status | Verified by | Notes |
 |---|---|---|---|
-| Apple Thunderbolt 3 → TB2 → FireWire 800 adapter chain | **Works** | Maintainer | The reference configuration; everything below was tested through it |
+| Apple Thunderbolt 3 → TB2 → FireWire 800 adapter chain | **Works** | Maintainer | The maintainer's reference configuration; contributor reports may use other chains |
 | PCIe FireWire / OHCI cards | **Not supported yet** | — | The driver matches exactly one PCI ID (`0x590111c1`, the Agere FW643 in the Apple adapter). Other cards are never matched by IOKit, so the driver does not start for them at all. Adding your card's ID is a small change — see **[[Adding a PCIe FireWire card\|Adding-a-PCIe-FireWire-Card]]** |
 
 ---
@@ -34,7 +38,8 @@ Provenance labels used below:
 | Apogee Duet FireWire | OXFW | Works | Maintainer | |
 | Terratec PHASE 88 Rack | BeBoB | Works | Maintainer | |
 | Focusrite Saffire Pro 24 DSP | DICE / TCAT | Works | Maintainer | |
-| M-Audio FireWire 1814 | BeBoB / special firmware | Works, under tuning — **development branch only** | Maintainer | Plays and captures on real hardware. The special-firmware stream path, configuration-aware map and hardware console are implemented; not every rate, digital mode and front-panel behavior has been exhausted yet. **This work lives on a development branch and is not in the released driver** — the 1814 is recognized but not audio-enabled in a release build |
+| M-Audio FireWire 1814 | BeBoB / special firmware | Works at 48 kHz — **on `main` via [#143](https://github.com/mrmidi/ASFireWire/pull/143)** | Maintainer | Playback and capture verified on real hardware, including a cold start through the bootloader cue and re-enumeration. The current path is fixed at 48 kHz; higher rates and optical modes are outside this result. This support is absent from `v0.3.0`. |
+| M-Audio ProjectMix I/O | BeBoB / special firmware | Maintainer-reported working — **earlier development build** | Maintainer | Tested on hardware before the final #143 revision. It shares much of the 1814 path, but that result does not independently validate the merged revision or every mode. The audio path is now on `main`; it is absent from `v0.3.0`. |
 | PreSonus StudioLive 16.0.2 | DICE / TCAT | Works | Contributor ([@klochowicz](https://github.com/klochowicz)) | Full duplex 16-in / 16-out |
 | Midas Venice F32 | DICE / TCAT | Works | Contributor ([@alicankaralar](https://github.com/alicankaralar)) | Multi-stream DICE — two isoch streams per direction, 32×32 full duplex, 44.1 and 48 kHz, live host-driven rate switching |
 | Focusrite Saffire Pro 40 (original, TCD2220) | DICE / TCAT | Works | Contributor ([@evan-luther](https://github.com/evan-luther)) | 20×20 full duplex at 48 kHz, on a MacBook Pro and an iMac. Multi-stream DICE — asymmetric 12+8 playback, 10+10 capture. **Original TCD2220 revision only** — see the note below on the TCD3070 |
@@ -64,7 +69,7 @@ Provenance labels used below:
 | Alesis MultiMix FireWire (8 / 12 / 16) | DICE / TCAT | — | All three publish the same vendor/model (`0x000595` / `0x000000`), so one row serves the range and the variant is told apart by reported geometry. A register dump from a **12-input unit** was contributed and is pinned as a test fixture; no streaming run yet. libffado clamps playback to one stream for the MultiMix **16** specifically — the contributed unit does not need that clamp, and the 16 is the untested case |
 | PreSonus StudioLive 24.4.2 | DICE / TCAT | — | Enabled from a contributed register capture (asymmetric playback, 16 + 10). Profile landed in [#122](https://github.com/mrmidi/ASFireWire/pull/122), protocol wiring in [#124](https://github.com/mrmidi/ASFireWire/pull/124). Geometry is attested against the hardware it was dumped from; no streaming result recorded here yet |
 | Midas Venice F16 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 16-channel geometry. No real-hardware validation yet. |
-| Midas Venice F24 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 24-channel geometry. **A tester has one and it does not publish to CoreAudio yet** — see the note below. |
+| Midas Venice F24 | DICE / TCAT | — | Enabled through the shared Venice DICE profile; model name is derived from reported 24-channel geometry. A tester reported that it did not publish to CoreAudio before the link-speed fix; hardware recheck after that fix is pending — see the note below. |
 | Weiss INT202 | DICE / TCAT | — | Enabled in tree, **never run against real hardware**. Uses the DICE 2-channel stream layout. Its capture section stays operationally duplex but is deliberately hidden from CoreAudio by runtime policy, so it presents as playback-only |
 | Weiss INT203 | DICE / TCAT | — | As INT202 — enabled, unverified |
 
@@ -82,18 +87,19 @@ Provenance labels used below:
 > Pro 40, the revision matters — please say which in any report.
 
 > [!WARNING]
-> **Midas Venice F24 — known not working.** The profile and geometry are correct (the F24's
+> **Midas Venice F24 — latest hardware report failed; recheck needed.** The profile and geometry are correct (the F24's
 > 16 + 8 layout is pinned from a real register dump), but on a two-node Thunderbolt bus the
 > device advertises S400 in its Self-ID and then acknowledges nothing at that speed. The
 > DICE section read times out and the device never reaches CoreAudio, while the app's
 > standalone DICE Report — which transmits at the slower compatibility default — reads the
 > same registers fine. A fix that clamps the advertised link speed with observed evidence
-> is written and tested but not yet released.
+> landed on `main` in [#137](https://github.com/mrmidi/ASFireWire/pull/137) and passed
+> host tests. It is absent from `v0.3.0`; no successful F24 hardware retest is recorded yet.
 
 ### Recognized but not enabled
 
-Audio is intentionally disabled for these until their stream layout is captured from real
-hardware — a wrong channel count means the device never locks to the stream.
+Audio is intentionally disabled for these on current `main`. Most need a stream layout
+captured from real hardware.
 
 | Device | Why not enabled |
 |---|---|
@@ -103,8 +109,6 @@ hardware — a wrong channel count means the device never locks to the stream.
 | PreSonus StudioLive 16.4.2 | FireWire channel count differs from the 16.0.2 |
 | PreSonus StudioLive 32.4.2 | FireWire channel count differs from the 16.0.2 |
 | Alesis iO14 / iO26 | Identity known; stream layout not captured |
-| M-Audio FireWire 1814 | Audio enablement lives on a development branch; a release build recognizes it only — see the row above |
-| M-Audio ProjectMix I/O | Same development-branch special-firmware path as the 1814. Its hardware status is not recorded here — if you have run one, please report |
 | MOTU 896HD | Chunk layout not confirmed against hardware |
 | MOTU Traveler | Chunk layout not confirmed against hardware |
 | MOTU 8pre | Chunk layout not confirmed against hardware |
@@ -172,7 +176,7 @@ Tracked as feature requests, not currently implemented:
 
 Include:
 
-1. **Release tag** you tested (e.g. `v0.3.1`)
+1. **Release tag or commit** you tested (e.g. `v0.3.1` or a PR commit)
 2. **Mac model and macOS version**
 3. **FireWire chain** — adapters or card, in order
 4. **Result**, specifically — vague "partial" isn't actionable:

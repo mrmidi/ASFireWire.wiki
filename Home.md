@@ -30,8 +30,9 @@ macOS Tahoe (26).
 | Development and architecture | **[[Development]]** · [DeepWiki](https://deepwiki.com/mrmidi/ASFireWire) |
 
 > [!NOTE]
-> These pages describe the **latest release**. If you are running an older build and
-> something doesn't match, check that tag's release notes.
+> Installation instructions describe the **latest release**. The device compatibility
+> page also records explicitly labeled results from `main` and development branches.
+> If you are running an older build, check that tag's release notes.
 
 ## Contributing to this wiki
 

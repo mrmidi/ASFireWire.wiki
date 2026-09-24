@@ -22,8 +22,9 @@ Every FireWire audio family describes the same broad world differently:
   channel positions.
 - DICE has registers for stream formats, routing and mixer state.
 - Apogee Duet uses vendor-dependent AV/C commands plus async memory reads.
-- M-Audio 1814/ProjectMix I/O combines generic discovery with proprietary,
-  configuration-dependent control state.
+- M-Audio 1814/ProjectMix I/O needs a special-firmware device profile and
+  configuration-dependent control state; its audio bring-up bypasses the
+  generic BeBoB AV/C probing sequence.
 
 Neither a protocol packet nor an AudioDriverKit object tells us the whole signal
 flow.  If each consumer interprets its own device facts, they diverge: Core
