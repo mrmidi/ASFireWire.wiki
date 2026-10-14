@@ -2,9 +2,8 @@
 
 Community-maintained — please add symptoms and workarounds you find.
 
-For the canonical install procedure, always read
-[[Installing]]
-at the tag you downloaded. This page collects *symptoms*, not install steps.
+For hosted-release installation, use [the website guide](https://www.asfw.net/install/)
+and [[Installing]]. Local and older unsigned packages have a separate signing path. This page collects *symptoms*, not install steps.
 
 ---
 
@@ -16,22 +15,44 @@ build — [open an issue](https://github.com/mrmidi/ASFireWire/issues). Do **not
 around it with boot-args.
 
 **The extension never appears in `systemextensionsctl list`**
-Both conditions are required, in order: SIP disabled (`csrutil status`), *then*
-`systemextensionsctl developer on`. Running developer mode before disabling SIP does not
-take effect.
+For the hosted signed build, SIP can remain enabled. Check the installation approval,
+correct bundle identifier and startup/crash logs. Local ad-hoc builds have different
+requirements; see [[Building and Signing|Building-and-Signing]] rather than applying
+the old SIP-disabled recipe to signed releases.
 
 **macOS refuses to open the app**
-The quarantine flag survives download. `xattr -dr com.apple.quarantine ASFW.app`.
+Record the exact error and check crash/system logs. Signed/notarized status is not proof
+that provisioning and entitlements are valid; a past packaging failure was corrected in
+[#181](https://github.com/mrmidi/ASFireWire/issues/181). Redownload the corrected build
+when directed. Do not bypass a hosted signing failure with boot arguments or generic
+quarantine-removal commands.
 
 **Installed, but nothing happens when I plug in an interface**
 Confirm the host adapter enumerates at all — a Thunderbolt-to-FireWire adapter that macOS
 does not see is a hardware/cabling issue before it is a driver issue.
 
 **Using a PCIe FireWire card, and the driver is completely silent**
-Expected. ASFireWire matches only the Agere FW643 in the Apple Thunderbolt-to-FireWire
-adapter (`IOPCIMatch` = `0x590111c1`), so IOKit never starts the driver for other cards —
-you get no logs at all, not even failures. Your card's PCI ID has to be added first:
-**[[Adding a PCIe FireWire card|Adding-a-PCIe-FireWire-Card]]**.
+Check the matching rules for your exact build. Current `main` matches Agere vendor
+controllers of the FireWire OHCI class for the main service, while the SCSI HBA still
+matches only FW643. Other vendors do not match automatically. Matching permits testing;
+it does not verify a chipset. See
+[[Adding a PCIe FireWire Card|Adding-a-PCIe-FireWire-Card]].
+
+**The app updated, but behavior and driver logs are unchanged**
+Compare the loaded driver build in `systemextensionsctl list` and startup logs with the
+app. An old terminating instance may require a reboot; see the actual upgrade evidence
+in [#192](https://github.com/mrmidi/ASFireWire/issues/192).
+
+**The device appears or telemetry moves, but audio is silent**
+Separate playback and capture tests with a known physical signal. Record clock/rate,
+ports, routing state where available, application permissions, and reconnect/power-cycle
+conditions. Preserve logs from startup through reproduction. Known device-specific
+results and regressions are in [[Device Compatibility|Device-Compatibility]].
+
+**Services remain registered after a crash**
+Check `/Library/Logs/DiagnosticReports/net.asfw.driver-*.ips` and startup evidence.
+An I/O Registry entry does not prove a healthy driver instance. Collect logs first and
+restart the incomplete/crashed instance before attributing symptoms to audio routing.
 
 ---
 
@@ -55,8 +76,7 @@ numbers.
 
 **"ASFW was enabled, but ASFWDriver did not attach to the FireWire PCI controller."**
 The extension loaded, but never bound to a controller. Usually the adapter is absent or
-asleep — reconnect it and retry. **If you are using a PCIe FireWire card, this is expected
-and not a fault**: the card's PCI ID has to be added first, see
+asleep — reconnect it and retry. For a PCIe FireWire card, first inspect matching for that chipset; see
 [[Adding a PCIe FireWire card|Adding-a-PCIe-FireWire-Card]].
 
 **"ASFW has an orphaned DriverKit server with no attached services."**
@@ -75,9 +95,9 @@ request is asynchronous and can take a few seconds while awaiting approval.
 
 ## Boot problems
 
-If the Mac does not boot normally after a change, boot into Recovery (hold the power
-button → **Options** → **Terminal**) and use the standard recovery procedure for the
-current macOS installation. Do not delete files from `/Library/SystemExtensions`
+If the Mac does not boot normally after a change, enter Recovery using the procedure
+for your Mac (Apple silicon: hold the power button → **Options**; Intel uses a different
+startup procedure). Use recovery guidance for the current macOS installation. Do not delete files from `/Library/SystemExtensions`
 manually.
 
 ---

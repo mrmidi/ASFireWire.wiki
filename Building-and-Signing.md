@@ -1,122 +1,88 @@
-# Building and signing ASFireWire yourself
+# Building and signing
 
-For installing a prebuilt release instead, see **[[Installing]]**.
+For hosted downloads, start with [[Installing]]. This page describes the source
+checkout, not release-specific installation instructions.
 
-## Prerequisites
+## Source of truth and prerequisites
 
-- Xcode with the macOS 26 (Tahoe) SDK
-- [Homebrew](https://brew.sh)
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
+Use Xcode with the SDKs required by the checked-out configuration and install
+[XcodeGen](https://github.com/yonaskolb/XcodeGen). Inspect `project.yml` for current
+SDK/deployment targets; app and DriverKit deployment settings are distinct.
 
-`ASFW.xcodeproj` is generated from
-[`project.yml`](https://github.com/mrmidi/ASFireWire/blob/main/project.yml) and is
-ignored by git. Do not edit the generated project or hand-tune settings in Xcode;
-change `project.yml` and let `build.sh` regenerate it.
+[`project.yml`](https://github.com/mrmidi/ASFireWire/blob/main/project.yml) owns targets,
+build settings, entitlements wiring, and schemes. `ASFW.xcodeproj` is generated and
+**committed for Xcode Cloud**. Never hand-edit its project file. Update YAML, run
+`xcodegen generate`, and include the regenerated project when sources/settings change.
+The AudioDriverKit lab has its own project specification.
 
-## Build
-
-For an installable local build:
+## Build from the project root
 
 ```bash
-./build.sh --config Release
+./build.sh --config Release --no-bump
+./build.sh --verbose --config Debug --no-bump
 ```
 
-The script regenerates the Xcode project, refreshes the generated version metadata,
-and builds with code signing disabled (`CODE_SIGNING_ALLOWED=NO`). The resulting app
-is normally at:
+`build.sh` regenerates the project and invokes Xcode. Normal builds currently pass
+`CODE_SIGNING_ALLOWED=NO`; the result is **unsigned**, regardless of a signing team
+configured in YAML. The default configuration is Debug. Release output is normally:
 
 ```text
 build/DerivedData/Build/Products/Release/ASFW.app
 ```
 
-The default configuration is `Debug`. Useful variants include:
+Without `--no-bump`, a normal build increments version metadata. Use that only when
+you intend the change; do not accidentally modify tracked version files for a check.
+`--derived PATH` changes the output location. See `./build.sh --help` for supported flags.
+
+Current DriverKit architecture settings are `x86_64 arm64e` for Debug and `x86_64 arm64`
+for Release, with Release `ONLY_ACTIVE_ARCH=NO`. A build slice is not proof of installability.
+Production `.iig` generation and installable `.dext` output require Xcode; host CMake
+builds do not replace this workflow.
+
+## Signing paths and their limits
+
+Hosted builds use Developer ID signing, the required provisioning profiles and
+entitlements, and notarization. A paid developer account alone does not grant every
+restricted DriverKit entitlement. Ordinary users should use the hosted distribution.
+
+[`sign.sh`](https://github.com/mrmidi/ASFireWire/blob/main/sign.sh) ad-hoc signs the
+embedded dext first and then the enclosing app, using repository entitlement plists.
+It checks that relevant entitlements were embedded; that is not proof of launch,
+matching, runtime stability, or compatibility with SIP enabled.
 
 ```bash
-./build.sh --verbose --config Release
-./build.sh --no-bump --config Debug
-./build.sh --test-only
-./build.sh --swift-test-only
-```
-
-Each normal installable build increments `CFBundleVersion` through `bump.sh`. Use
-`--no-bump` when you are not going to install the result. For an installed extension,
-a higher build number is still the safest replacement workflow. The app's **Require a
-newer build** guard is now off by default and can be enabled in **Overview → Driver
-Management** when you want the app itself to reject equal or older replacements.
-
-Or use Xcode to build `ASFW.xcodeproj`
-
-## Entitlements and Apple accounts
-
-DriverKit entitlements are policy-controlled by Apple. A paid Apple Developer
-membership alone does not guarantee access to restricted entitlements.
-
-`build.sh` produces an unsigned bundle. For source-tree development with SIP disabled,
-`sign.sh` can still ad-hoc sign that bundle with the entitlement plists stored in the
-repository. Tagged release ZIPs use a different path: they contain `install.sh` and
-the same entitlement resources, and the tester's Mac performs the ad-hoc signing
-locally. Neither path needs a provisioning profile or Apple Developer account. See
-**[[Installing]]** for that user-facing workflow.
-
-## Sign the build
-
-If you are building from Xcode — it will sign for you.
-
-Run the signer against the default Release output:
-
-```bash
-./sign.sh
-```
-
-For a Debug build or a custom DerivedData directory, pass the same values through the
-environment or provide the app path explicitly:
-
-```bash
-CONFIGURATION=Debug ./sign.sh
-./build.sh --config Release --derived ./build/DerivedDataRelease
-DERIVED=./build/DerivedDataRelease CONFIGURATION=Release ./sign.sh
 ./sign.sh /absolute/path/to/ASFW.app
 ```
 
-`sign.sh`:
+> [!WARNING]
+> **The current ad-hoc path needs validation before installation.** `project.adhoc.yml`
+> sets ad-hoc signing and Hardened Runtime enabled, while repository engineering
+> guidance requires Hardened Runtime disabled for ad-hoc DriverKit testing under the
+> documented AMFI bypass conditions. `build.sh --adhoc` still invokes an unsigned build,
+> and `sign.sh` contains historical setup claims. Do not treat these as a verified
+> end-to-end recipe. Resolve the mismatch and validate the exact build/profile locally
+> before recommending installation. This documentation cleanup does not change settings.
 
-1. finds the dext inside `Contents/Library/SystemExtensions`;
-2. signs the dext first with `ASFWDriver/ASFWDriver.entitlements`;
-3. signs the enclosing app with `ASFW/App.entitlements`; and
-4. verifies that the app contains `com.apple.developer.system-extension.install` and
-   the dext contains DriverKit entitlements.
+Direct Xcode signing depends on the selected configuration, available identities,
+profiles, and entitlement approval. Inspect the final app and dext rather than
+assuming Xcode made a distributable artifact.
 
-If the embedded entitlement dump is empty, the script fails instead of producing an
-app that later reports `Missing entitlement com.apple.developer.system-extension.install`.
-Use this script for the bundle signing step so the inner and outer signatures stay in
-sync.
-
-## Load a local build
-
-See **[[Installing]]** for the complete procedure and recovery warnings. The short
-version is:
+## Tests and analysis
 
 ```bash
-csrutil disable                    # run from macOS Recovery
-systemextensionsctl developer on   # run after SIP is disabled
+./build.sh --test-only
+./build.sh --test-only --test-filter Pattern
+./build.sh --test-only --asan
+./build.sh --swift-test-only
+./build.sh --swift-coverage
+./build.sh --commands --no-bump
 ```
 
-Move the signed `ASFW.app` to `/Applications`, open it, and use **Install**. Confirm
-the result with:
+C++ host tests use `ASFW_HOST_TEST` and do not exercise real hardware or DriverKit
+service lifetime. Swift tests cover app behavior and decoding. `--commands` performs
+an Xcode build to emit compilation commands; it is not a read-only source scan.
+For empirical AudioDriverKit lifecycle questions, inspect
+[ADKVirtualAudioLab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md).
 
-```bash
-systemextensionsctl list
-```
-
-Re-enable SIP from Recovery when you are finished testing. Do not delete files from
-`/Library/SystemExtensions` manually.
-
-## Running the tests
-
-The C++ suite runs host-side with no hardware or DriverKit:
-
-```bash
-./build.sh --test-only                        # all C++ tests
-./build.sh --test-only --test-filter Pattern  # a subset
-./build.sh --swift-test-only                  # Swift/XCTest tests
-```
+Read [CONTRIBUTING.md](https://github.com/mrmidi/ASFireWire/blob/main/CONTRIBUTING.md)
+and [[Architecture Overview|Architecture-Overview]] before changing shared behavior.

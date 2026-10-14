@@ -1,106 +1,59 @@
-# Adding support for a PCIe FireWire card
+# Adding a PCIe FireWire card
 
-## Why your card does nothing
+Match rules below describe current local `main`; inspect the exact source/build you
+are testing. They determine whether a driver can attach, not whether a chipset works.
 
-ASFireWire currently matches **exactly one PCI device**. In `ASFWDriver/Info.plist`:
+## Current personalities
 
-```xml
-<key>IOPCIMatch</key>
-<string>0x590111c1</string>
-```
+[`ASFWDriver/Info.plist`](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Info.plist)
+contains two different controller matching rules:
 
-That is device `0x5901`, vendor `0x11c1` — the Agere/Lucent FW643 OHCI controller inside
-the Apple Thunderbolt-to-FireWire adapter.
+| Personality | Current rule | Meaning |
+| --- | --- | --- |
+| `ASFWDriverService` | `IOPCIPrimaryMatch = 0x000011c1&0x0000FFFF`, `IOPCIClassMatch = 0x0c001000&0xffffff00` | Agere/Lucent vendor plus FireWire OHCI class, not exactly one device ID |
+| `ASFWSCSIControllerService` | `IOPCIMatch = 0x590111c1` | FW643 specifically for the SCSI HBA |
 
-If your PCIe card uses any other OHCI chipset (TI, VIA, NEC/Renesas, JMicron …), IOKit
-never matches the driver against it, so **the dext is never even started for your card**.
-Nothing appears, no logs are produced, and no amount of reinstalling changes that.
+Both personalities set `IOPCITunnelCompatible`. Broader main-service matching does
+not broaden HBA matching or prove non-FW643 compatibility. Other PCI vendors do not
+match these current rules automatically. Earlier builds used narrower rules.
 
-This is not "untested" — it cannot work until the card's PCI ID is added.
-
-> [!NOTE]
-> Adding the ID is necessary but not automatically sufficient. The OHCI register interface
-> is standardised, so there is a fair chance a card just works once matched — but chipset
-> quirks are real, and matching is the point where testing can *begin*, not a guarantee.
-
-## Step 1 — find your card's vendor and device ID
-
-With the card installed, run:
+## Collect your controller identity
 
 ```bash
 system_profiler SPPCIDataType
 ```
 
-Look for an entry that is a FireWire/1394 controller. If macOS has no driver for it, the
-name will be a generic `pciVVVV,DDDD` and it will say `Driver Installed: No` — that is
-expected and is exactly the card you want. Read off:
+Report the full controller block, vendor/device IDs, card make/model/chipset, Mac
+model/architecture, macOS version/build, and whether it is in a PCIe slot or a
+Thunderbolt-to-PCIe enclosure. Include the adapter/cable chain and exact ASFW build.
+“Driver Installed: No” can be useful matching evidence before the driver starts.
 
-```
-      Vendor ID: 0x104c
-      Device ID: 0x8024
-```
+A PCI ID uses the device ID in the high half and vendor ID in the low half: vendor
+`0x104c`, device `0x8024` produces `0x8024104c`. This example is not a supported-card claim.
 
-## Step 2 — build the IOPCIMatch value
+## Discuss matching changes before testing
 
-`IOPCIMatch` entries are 32-bit values of the form `0xDDDDVVVV` — **device ID in the high
-half, vendor ID in the low half**:
+[Open a hardware issue](https://github.com/mrmidi/ASFireWire/issues/new/choose) with those
+facts. Changing the main personality and changing the HBA are separate decisions;
+do not blindly append an ID to two keys using an obsolete recipe. Signed-release
+entitlements/profiles may constrain matching too, so source edits alone are not proof
+that a hosted distribution will load on the card.
 
-| | |
-|---|---|
-| Vendor ID | `0x104c` |
-| Device ID | `0x8024` |
-| `IOPCIMatch` value | `0x8024104c` |
+For an agreed local experiment, use [[Building and Signing|Building-and-Signing]].
+A successful match is the beginning of OHCI/controller testing. Report bring-up,
+topology, transactions, physical audio or storage behavior, and unsupported cases.
+Do not infer complete support from an activated extension.
 
-Multiple devices are space-separated in the same string.
+## Capture startup evidence
 
-## Step 3 — report it (preferred)
-
-[Open an issue](https://github.com/mrmidi/ASFireWire/issues) titled something like
-*"PCI ID request: TI XIO2213 FireWire card"*, and include:
-
-- **Vendor ID and Device ID** (and the computed `0xDDDDVVVV` value)
-- **The card** — make, model, chipset if you know it
-- **The full `system_profiler SPPCIDataType` block** for that device
-- **Your Mac model and macOS version**, and how the card is attached (PCIe slot,
-  Thunderbolt-to-PCIe enclosure)
-
-Thunderbolt-to-PCIe enclosures are worth calling out explicitly, since those paths also
-need `IOPCITunnelCompatible`, which the driver already sets.
-
-## Step 4 — test it yourself (optional)
-
-If you build from source, you can try the ID immediately. In `ASFWDriver/Info.plist`, add
-yours to the existing string, space-separated:
-
-```xml
-<key>IOPCIMatch</key>
-<string>0x590111c1 0x8024104c</string>
-```
-
-There are **two** `IOPCIMatch` keys in that file:
-
-- under `ASFWDriverService` — the main personality
-- under `ASFWSCSIControllerService` — the SBP-2/SCSI HBA
-
-Update **both**, or your card will be matched for FireWire but not for SBP-2 storage.
-
-Then rebuild, sign, and install — see [[Building and Signing|Building-and-Signing]].
-
-Please report the result **either way**. "Matched but never enumerates the bus" and
-"matched and works" are both valuable, and a negative result saves the next person with
-that chipset a lot of time. Include logs — see [[Reporting Issues|Reporting-Issues]].
-
-## What to expect if it doesn't work
-
-Once matched, the driver will at least attempt OHCI bring-up, so you should see ASFW log
-output where previously there was silence. Capture it:
+Use **System Logs → Export Logs** in ASFW, or:
 
 ```bash
-log show --last 5m --info --debug --predicate 'eventMessage CONTAINS "[Controller]"'
+/usr/bin/log show --last 5m --info --debug --style compact \
+  --predicate 'eventMessage CONTAINS "[Controller]" OR eventMessage CONTAINS "LogConfig initialized"'
 ```
 
-Or use `System Logs` tab inside UI app.
-
-The most likely failure modes are register-layout or interrupt differences during
-controller initialisation, which is precisely the information needed to add real support
-for that chipset.
+A nonmatched controller has no instance startup logs. A matched service with no
+successful initialization may instead have failed or crashed: inspect system/crash
+logs before treating silence as just a matching issue. See [[Logging]] and
+[[Reporting Issues|Reporting-Issues]].

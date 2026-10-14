@@ -1,41 +1,40 @@
 # ASFireWire wiki
 
-A DriverKit FireWire (IEEE 1394) driver for macOS, restoring functionality removed in
-macOS Tahoe (26).
+ASFireWire rebuilds FireWire (IEEE 1394) support removed in macOS Tahoe (26), using
+DriverKit for controllers, audio, and SBP-2/SCSI devices.
 
 > [!WARNING]
-> ASFireWire is **experimental**. Prebuilt releases are ad-hoc signed and not notarized,
-> and require disabling SIP. Use a machine you are comfortable testing on.
+> Experimental low-level driver software. The hosted signed and notarized builds run
+> with SIP enabled, but can still crash macOS or cause a kernel panic. Use a test Mac.
 
-## Start here
+## Users and hardware testers
 
-| I want to… | Page |
-|---|---|
-| Install a prebuilt release | **[[Installing]]** |
-| Build and sign it myself | **[[Building and Signing\|Building-and-Signing]]** |
-| Fix something that's broken | **[[Troubleshooting]]** |
-| Report a bug properly | **[[Reporting Issues\|Reporting-Issues]]** |
-| Collect and filter driver logs | **[[Logging]]** |
-| See what hardware people got working | **[[Device Compatibility\|Device-Compatibility]]** |
-| Get my PCIe FireWire card recognised | **[[Adding a PCIe FireWire card\|Adding-a-PCIe-FireWire-Card]]** |
+| I want to… | Resource |
+| --- | --- |
+| Download and install the hosted build | [Website installation guide](https://www.asfw.net/install/) · [[Installing]] |
+| Check hardware and tested configurations | [[Device Compatibility|Device-Compatibility]] |
+| Investigate a failure | [[Troubleshooting]] |
+| Send a useful hardware result or bug report | [[Reporting Issues|Reporting-Issues]] |
+| Export diagnostics and logs | [[Logging]] |
+| Understand host-controller matching | [[Adding a PCIe FireWire Card|Adding-a-PCIe-FireWire-Card]] |
+| Support independent development | [GitHub Sponsors](https://github.com/sponsors/mrmidi) · [Buy Me a Coffee](https://buymeacoffee.com/mistermidi) |
 
-## In the repository
+## Developers
 
-| | |
-|---|---|
-| Download a build | [Releases](https://github.com/mrmidi/ASFireWire/releases) |
-| What's supported in tree | [README § Hardware compatibility](https://github.com/mrmidi/ASFireWire/blob/main/README.md#hardware-compatibility) |
-| How to collect logs | **[[Logging]]** · [README § Collecting logs](https://github.com/mrmidi/ASFireWire/blob/main/README.md#collecting-logs) |
-| What changed | [CHANGELOG.md](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
-| Development and architecture | **[[Development]]** · [DeepWiki](https://deepwiki.com/mrmidi/ASFireWire) |
+| Topic | Resource |
+| --- | --- |
+| Start contributing | [[Development]] · [CONTRIBUTING.md](https://github.com/mrmidi/ASFireWire/blob/main/CONTRIBUTING.md) |
+| Build, sign, and run tests | [[Building and Signing|Building-and-Signing]] |
+| System architecture and boundaries | [[Architecture Overview|Architecture-Overview]] |
+| Protocol background and historical references | [[FireWire Fundamentals|FireWire-Fundamentals]] |
+| Audio configuration and semantic concepts | [[Audio Semantics|Audio-Semantics]] |
+| Release history | [CHANGELOG.md](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
 
-> [!NOTE]
-> Installation instructions describe the **latest release**. The device compatibility
-> page also records explicitly labeled results from `main` and development branches.
-> If you are running an older build, check that tag's release notes.
+The website owns hosted-release download and installation details. This wiki owns
+public technical explanations and detailed compatibility evidence. Version-dependent
+implementation contracts remain in the repository. Research notes are not promises
+about current behavior.
 
-## Contributing to this wiki
-
-Edits are welcome — especially [[Device Compatibility|Device-Compatibility]] and
-[[Troubleshooting]], which are only as good as the reports people add. If you hit a
-problem and worked it out, please write down what you did.
+Compatibility results identify the tested build where known. An old successful test
+is useful history, but does not independently validate today's release or every mode.
+Keep contributor attribution, evidence links, and negative reports when updating rows.

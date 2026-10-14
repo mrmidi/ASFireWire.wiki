@@ -1,18 +1,62 @@
-# Audio semantics and hardware topology
+# Audio semantics and configuration
 
-This page describes the audio semantic layer used by ASFireWire: the model that
-sits between a device's native protocol and the two things users see—Core Audio
-and the ASFW control console.
+Checked against local `main` on 14 October 2026. This page distinguishes the current
+production model from earlier semantic-graph research. It is developer documentation;
+use [[Device Compatibility|Device-Compatibility]] for functional hardware evidence.
 
-It is aimed at developers adding or correcting hardware support.  It is not a
-user-facing list of supported devices, and it is not a substitute for proving
-behavior on the wire.
+## Current production model
 
-> [!NOTE]
-> This is the current implementation direction, not a frozen public API.  The
-> design baseline is [`ADKVirtualAudioLab/AUAA.md`](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/AUAA.md).
-> The production snapshot deliberately implements a bounded, protocol-neutral
-> subset of that larger design.
+Family protocols discover device facts; device definitions select policy and profile;
+resolved configuration supplies rate, per-stream geometry, channel maps and timing.
+The audio side publishes the resulting streams/formats to Core Audio. The control app
+reads diagnostic/configuration snapshots instead of being in the audio data path.
+
+The current source anchors are:
+
+- [ASFWAudioDevice](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Model/ASFWAudioDevice.hpp):
+  rate candidates, channel names, per-stream geometry, PCM slot maps and discovered AV/C controls.
+- [ResolvedAudioConfiguration](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Runtime/ResolvedAudioConfiguration.hpp):
+  rate formations, protocol/hardware validation flags, allocation bounds and resolved timing.
+- [AudioDeviceHost](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp):
+  the shared publication/recovery/teardown shell with family adapters.
+- [AV/C control mapping](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Protocols/AVC/AvcControlMapping.hpp):
+  device feature-control facts used for the audio/control projections.
+
+A discovered rate or channel count is not hardware validation. Rate candidates and
+committed configuration are separate facts. Do not scale geometry from one stream,
+assume physical jack order, or treat UI publication as proof of a successful hardware
+configuration change. Multi-stream layouts may be asymmetric, with explicit offsets.
+
+DICE names its directions from the device: **device TX is host capture**, and **device
+RX is host playback**. Distinguish PCM channel count from wire slots, MIDI/message
+chunks, isochronous channel number, and physical port mapping. MOTU packed samples and
+RME headerless packets also prevent one AM824-shaped assumption from covering every family.
+
+DICE routing/mixer registers, AV/C controls, and vendor protocols remain native device
+knowledge. Transport moves framed packets opaquely. Keep lifetime ownership across the
+service seam explicit; a diagnostic graph or UI concept cannot grant hardware access
+or extend a mapped buffer's lifetime.
+
+See [[Architecture Overview|Architecture-Overview]],
+[AudioDeviceHost contract](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_DEVICE_HOST.md),
+[resolved policy boundary](https://github.com/mrmidi/ASFireWire/blob/main/documentation/RESOLVED_DEVICE_POLICY_BOUNDARY.md),
+and [AudioDriverKit lab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md).
+
+## Historical semantic-graph design
+
+The former version of this page described a fixed-size version-3 topology ABI,
+routers/crosspoints, generic hardware consoles, and design paths such as
+`IAudioSemanticTopology.hpp` and `ADKVirtualAudioLab/AUAA.md`. **Those paths and that
+claimed ABI are absent from current main.** The notes below are retained as historical
+concepts, not current APIs, a feature claim, or an implementation recipe. Their
+“current” statements and tuning tasks refer to the earlier design snapshot.
+
+The useful ideas remain: signal meaning differs from packet position, observed facts
+differ from cached/derived values, and a console should not invent topology from labels.
+Proposals to implement such a model still need architectural discussion and evidence.
+
+<details>
+<summary>Historical design notes (superseded snapshot)</summary>
 
 ## Why a semantic layer exists
 
@@ -97,7 +141,7 @@ FireWire stream channels and AM824 slots.
 ## The semantic contract
 
 The current driver/UI seam is
-[`IAudioSemanticTopology.hpp`](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Shared/Topology/IAudioSemanticTopology.hpp).
+`Audio/Shared/Topology/IAudioSemanticTopology.hpp` (historical design path; absent from current main).
 It is a fixed-size snapshot copied over the UserClient ABI, not an object graph
 shared between the driver and app.
 
@@ -481,7 +525,9 @@ real audio, stereo-link behavior and final meter scaling/response.
 
 ## Related material
 
-- [AUAA design document](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/AUAA.md)
+- `ADKVirtualAudioLab/AUAA.md` (historical design reference; absent from current main)
 - [Audio backend controls](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_BACKENDS_CONTROLS.md)
-- [Hardware integration draft](https://github.com/mrmidi/ASFireWire/blob/main/documentation/HARDWARE_AUDIO_INTEGRATION_DRAFT.md)
+- `documentation/HARDWARE_AUDIO_INTEGRATION_DRAFT.md` (historical reference; absent from current main)
 - [[Device Compatibility|Device-Compatibility]]
+
+</details>

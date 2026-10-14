@@ -1,41 +1,57 @@
-# Sharing logs
+# Logs and diagnostic exports
 
-Logs help us understand what happened on your Mac. You do not need to interpret them
-or choose particular categories — please share the complete capture.
+Logs and original report files make hardware failures possible to investigate.
+A description gives context; it usually cannot replace evidence. Export files from
+one labeled test run and say which build actually ran, what you did, and when.
 
 ## From the ASFW app
 
-1. Open ASFW and select **System Logs** in the sidebar.
-2. Reproduce the problem.
-3. Select the entries around the failure and press **⌘C**.
-4. Paste the logs into the issue report, or save them as a text file and attach it.
+1. Open **System Logs**, reproduce the failure, and use **Export Logs**. Include startup
+   as well as the failure; snippets can hide the initialization that caused it.
+2. Export **1394 Diagnostics** using **Save to .txt...** when the driver is connected
+   and the report contains useful controller, topology, or transaction information.
+3. For DICE/TCAT hardware, export the **DICE Report** when available.
+4. For AV/C hardware, save the **AV/C Report**, preferably the JSON dump retaining
+   command/response detail. Export labels can differ between builds. Refresh reruns
+   discovery; lower speaker/headphone levels before actively reprobeing a device.
+5. Attach driver `.ips` reports for crashes from `/Library/Logs/DiagnosticReports/`,
+   matching `net.asfw.driver-*.ips` (or the old identifier for an older build).
 
-Copy the logs soon after reproducing the problem. The in-app log is limited to recent
-events and can be replaced by newer entries.
+Attach the original files, or a ZIP of one run, instead of pasted/reformatted text.
+If a report is unavailable, explain why. A blank “driver not loaded” diagnostic export
+is not useful device evidence: collect extension status and system/crash logs instead.
 
-## What to include with the logs
+Reports cover different things: 1394 diagnostics describe bus/controller state;
+DICE reports describe device registers, geometry, clock and available routing; AV/C
+reports describe discovery/control exchanges; system logs record startup and events.
+A report showing streams or counters does not establish nonzero or correct audio.
 
-- ASFireWire version or release tag;
-- Mac model and macOS version;
-- FireWire adapter and device model;
-- what you were doing when the problem occurred; and
-- the approximate time of the reproduction.
+## System logs when app exports are unavailable
 
-Do not remove repeated or apparently unimportant lines. They may help identify the
-failure.
-
-## If the app cannot show logs
-
-Open **Console.app**, select your Mac, search for `ASFW` or `ASFWDriver`, reproduce the
-problem, and save or copy the entries that appear. Attach the exported text or log
-archive to the issue.
-
-If a maintainer asks for a broader system capture, run this in Terminal immediately
-after reproducing the problem:
-
-```sh
-sudo log collect --last 10m --output ~/Desktop/asfw-driver.logarchive
+```bash
+systemextensionsctl list
+/usr/bin/log show --last 20m --info --debug --style compact \
+  --predicate 'eventMessage CONTAINS "[Controller]" OR eventMessage CONTAINS "[AudioHost]" OR eventMessage CONTAINS "[RME]" OR eventMessage CONTAINS "LogConfig initialized"' \
+  > ~/Desktop/ASFW-system-log.txt
 ```
 
-MCP logging tools are intended for development and maintainer diagnostics. Users do
-not need to configure or understand MCP to report an issue.
+Use `/usr/bin/log` explicitly: zsh's `log` builtin can shadow it. Pass `--info --debug`.
+DriverKit messages may appear under process `kernel`; filter message tags, not just
+`process == "net.asfw.driver"`. Console.app can also export relevant system messages.
+For a family-specific investigation, add the tags requested by the maintainer.
+
+A live I/O Registry service can belong to a crashed/restarted or incomplete driver.
+Look for the startup build and `LogConfig initialized` line, and check crash reports.
+An activated extension with no successful startup evidence needs installation/startup
+investigation before interpreting downstream audio symptoms.
+
+## Include with the files
+
+Mac model/architecture, macOS version/build, device/revision/firmware if known,
+ASFW app and loaded driver versions, connection chain, test time, reproduction steps,
+physical playback/capture result, rate/channels, and power-cycle/reconnect conditions.
+See [[Reporting Issues|Reporting-Issues]] for a compact checklist.
+
+Developer telemetry contracts and category inventory remain in
+[Observability inventory](https://github.com/mrmidi/ASFireWire/blob/main/documentation/OBSERVABILITY_INVENTORY.md).
+Optional MCP diagnostics are described in [[Development]].
