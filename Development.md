@@ -12,12 +12,12 @@ matter more than adding code. Discuss substantial changes in an issue first.
 | Current audio model and historical semantic design | [[Audio Semantics|Audio-Semantics]] |
 | Hardware evidence and reporting | [[Device Compatibility|Device-Compatibility]] · [[Reporting Issues|Reporting-Issues]] |
 | Engineering constraints | [CLAUDE.md](https://github.com/mrmidi/ASFireWire/blob/main/CLAUDE.md) |
-| Audio publication/recovery shell | [AudioDeviceHost contract](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_DEVICE_HOST.md) |
+| Audio publication/recovery shell | [AudioDeviceHost source](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp) |
 | Empirical AudioDriverKit lab | [ADKVirtualAudioLab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md) |
 
-Repository research notes may describe superseded experiments. Validate them against
-source, history, tests, and relevant behavioral references before treating them as a
-current contract. Do not copy reference implementations into the driver.
+The repository now retains only fixtures under `documentation/`. Earlier research can
+be inspected in Git history, but should not be treated as a current contract. Validate
+behavior against source, tests, and relevant references. Do not copy their implementations.
 
 ## Optional developer MCP control plane
 
@@ -48,9 +48,10 @@ python3 ~/.codex/skills/asfw-mcp-control-plane/scripts/asfw_mcp.py summary
 Run the copy commands from the repository root. `health` and `summary` are inspection
 entry points; preserve returned generation information for subsequent bus requests.
 
-Versioned details remain in the repository:
-[architecture](https://github.com/mrmidi/ASFireWire/blob/main/documentation/MCP_CONTROL_PLANE_ARCHITECTURE.md),
-[tool taxonomy](https://github.com/mrmidi/ASFireWire/blob/main/documentation/MCP_TOOL_TAXONOMY.md),
-[telemetry resources](https://github.com/mrmidi/ASFireWire/blob/main/documentation/MCP_TELEMETRY_RESOURCES.md),
-[mock/smoke harness](https://github.com/mrmidi/ASFireWire/blob/main/documentation/MCP_MOCK_AND_SMOKE_HARNESS.md),
-and [agent workflows](https://github.com/mrmidi/ASFireWire/blob/main/documentation/MCP_AGENT_WORKFLOWS.md).
+Current details live with the implementation:
+[core/resource handling](https://github.com/mrmidi/ASFireWire/blob/main/ASFW/MCP/ASFWMCPCore.swift),
+[tool catalog](https://github.com/mrmidi/ASFireWire/blob/main/ASFW/MCP/ASFWMCPToolCatalog.swift),
+[resource catalog](https://github.com/mrmidi/ASFireWire/blob/main/ASFW/MCP/ASFWMCPResourceCatalog.swift),
+[read-only smoke runner](https://github.com/mrmidi/ASFireWire/blob/main/ASFW/MCP/ASFWMCPHardwareSmokeRunner.swift),
+and [MCP tests](https://github.com/mrmidi/ASFireWire/tree/main/ASFWTests/MCP).
+Use the repository client skill for supported inspection workflows.

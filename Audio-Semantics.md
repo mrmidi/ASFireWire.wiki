@@ -38,8 +38,8 @@ service seam explicit; a diagnostic graph or UI concept cannot grant hardware ac
 or extend a mapped buffer's lifetime.
 
 See [[Architecture Overview|Architecture-Overview]],
-[AudioDeviceHost contract](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_DEVICE_HOST.md),
-[resolved policy boundary](https://github.com/mrmidi/ASFireWire/blob/main/documentation/RESOLVED_DEVICE_POLICY_BOUNDARY.md),
+[AudioDeviceHost source](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp),
+[resolved configuration](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Runtime/ResolvedAudioConfiguration.hpp),
 and [AudioDriverKit lab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md).
 
 ## Historical semantic-graph design
@@ -526,7 +526,7 @@ real audio, stereo-link behavior and final meter scaling/response.
 ## Related material
 
 - `ADKVirtualAudioLab/AUAA.md` (historical design reference; absent from current main)
-- [Audio backend controls](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_BACKENDS_CONTROLS.md)
+- `99a1fbc0:documentation/AUDIO_BACKENDS_CONTROLS.md` (historical research, removed from the working tree)
 - `documentation/HARDWARE_AUDIO_INTEGRATION_DRAFT.md` (historical reference; absent from current main)
 - [[Device Compatibility|Device-Compatibility]]
 

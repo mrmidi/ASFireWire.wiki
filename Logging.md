@@ -53,5 +53,5 @@ physical playback/capture result, rate/channels, and power-cycle/reconnect condi
 See [[Reporting Issues|Reporting-Issues]] for a compact checklist.
 
 Developer telemetry contracts and category inventory remain in
-[Observability inventory](https://github.com/mrmidi/ASFireWire/blob/main/documentation/OBSERVABILITY_INVENTORY.md).
+[Audio telemetry snapshot](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Runtime/AudioTelemetrySnapshot.hpp).
 Optional MCP diagnostics are described in [[Development]].

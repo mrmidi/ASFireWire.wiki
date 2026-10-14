@@ -32,8 +32,8 @@ DriverKit for controllers, audio, and SBP-2/SCSI devices.
 
 The website owns hosted-release download and installation details. This wiki owns
 public technical explanations and detailed compatibility evidence. Version-dependent
-implementation contracts remain in the repository. Research notes are not promises
-about current behavior.
+implementation contracts live alongside source. `documentation/fixtures/` retains
+hardware captures and test evidence. Historical wiki notes are not current API promises.
 
 Compatibility results identify the tested build where known. An old successful test
 is useful history, but does not independently validate today's release or every mode.

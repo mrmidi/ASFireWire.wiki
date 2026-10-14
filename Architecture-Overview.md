@@ -72,7 +72,7 @@ changing one part without the rest can stall all device I/O.
 `AudioDeviceHost` is the shared publication, recovery and teardown shell for DICE,
 AV/C, MOTU and RME families. Family adapters provide device facts and events, rather
 than independent copies of the lifecycle. See the
-[host contract](https://github.com/mrmidi/ASFireWire/blob/main/documentation/AUDIO_DEVICE_HOST.md).
+[host source](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp).
 
 Playback goes from shared Core Audio output buffers through audio content encoding to
 isochronous transmit. Receive packets are decoded into the input view used by the audio
@@ -90,7 +90,7 @@ hardware evidence. See [[Device Compatibility|Device-Compatibility]] for both cl
 - `tests/` and `ASFWTests/`: host logic, fixtures and Swift tests.
 - `ADKVirtualAudioLab/`: isolated AudioDriverKit behavior/lifecycle lab.
 - `tools/`: diagnostics, simulators and development utilities.
-- `documentation/`: versioned contracts mixed with historical research and experiments.
+- `documentation/fixtures/`: captured hardware reports and test evidence; implementation contracts live alongside source.
 - `project.yml`: source specification for the committed generated Xcode project.
 
 Use RAII, explicit endianness, centralized hardware constants, compile-time invariants,
