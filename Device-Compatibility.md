@@ -20,6 +20,11 @@ Discovery, Core Audio publication, and advancing packet counters do not prove so
 A past test does not prove all channels, rates, firmware revisions, or recovery modes.
 Submit results using [[Reporting Issues|Reporting-Issues]] and [[Logging]].
 
+DICE devices should retain their reported manufacturer/model names in the app,
+Core Audio, and hardware reports. “Shared DICE” below describes protocol handling,
+not a replacement device name. Older “Generic DICE” display-name observations are
+build-specific history; naming fixes and audio results are recorded separately.
+
 ## Hosts and controllers
 
 | Host or controller | Implementation / evidence | Limits |
@@ -53,7 +58,7 @@ Submit results using [[Reporting Issues|Reporting-Issues]] and [[Logging]].
 | Device / configuration | Latest linked observation | Consequence |
 | --- | --- | --- |
 | Saffire Pro 40 TCD2220, unit in [#188](https://github.com/mrmidi/ASFireWire/issues/188) | Earlier build-specific investigation by [@unthingable](https://github.com/unthingable): zero capture on build 17, meter suppression and topology-request crashes on build 21 | Full-duplex operation is confirmed for the model above; this separate unit’s build-17/21 reports remain in the issue history |
-| Saffire Pro 40 TCD3070 | [@audioplatinum](https://github.com/audioplatinum), [#185](https://github.com/mrmidi/ASFireWire/issues/185): recognized, no sound/stream start | Generic DICE is enabled in source, not recognized-only; different silicon and discovery constraints need hardware-specific investigation |
+| Saffire Pro 40 TCD3070 | [@audioplatinum](https://github.com/audioplatinum), [#185](https://github.com/mrmidi/ASFireWire/issues/185): recognized, no sound/stream start | Shared DICE handling is enabled in source, not recognized-only; different silicon and discovery constraints need hardware-specific investigation |
 | PreSonus StudioLive 32.4.2 AI | [@cpoohee](https://github.com/cpoohee), [latest build-22 report in #190](https://github.com/mrmidi/ASFireWire/issues/190#issuecomment-6159441403): correctly named “PreSonus StudioLive 32.4.2 - ASFW”; playback/capture still silent at 44.1/48 kHz | Audio MIDI Setup rate changes revert; streaming does not resume reliably after hardware rate changes. Logs attached, 14 October 2026 |
 | PreSonus FireStudio 2626 | Hardware capture/failure investigation in [#189](https://github.com/mrmidi/ASFireWire/issues/189) | A report is not proof of an enabled, functioning model-specific path |
 
@@ -67,26 +72,26 @@ still be limited by the build's validation policy or device-specific startup rul
 | Devices | Implementation / provenance | Missing evidence or restriction |
 | --- | --- | --- |
 | Saffire Pro 14 | Dedicated DICE definition | Functional report on current code |
-| Liquid Saffire 56, Saffire Pro 26 | Generic DICE | Device-resolved geometry/rates; hardware validation needed |
-| StudioLive 16.4.2 | Generic DICE | Functional report; do not borrow the 16.0.2 result |
+| Liquid Saffire 56, Saffire Pro 26 | Shared DICE | Device-resolved geometry/rates; hardware validation needed |
+| StudioLive 16.4.2 | Shared DICE | Functional report; do not borrow the 16.0.2 result |
 | StudioLive 24.4.2 | Multi-stream DICE; contributed capture, [#122](https://github.com/mrmidi/ASFireWire/pull/122), [#124](https://github.com/mrmidi/ASFireWire/pull/124), [#115](https://github.com/mrmidi/ASFireWire/issues/115) | Captured geometry (16+10 playback / 16+16 capture) is not a streaming test |
 | FireStudio Project | DICE; register capture and earlier branch result in [#105](https://github.com/mrmidi/ASFireWire/pull/105) | Earlier 44.1/48 kHz playback evidence does not retest the current lifecycle |
 | Midas Venice F16 | Shared Venice definition, resolved reported geometry | No functional result recorded |
 | Alesis MultiMix 8/12/16 | Shared DICE identity; 12-input-unit capture | Range names are geometry-derived; no functional test recorded. MultiMix 16 multi-stream behavior needs its own test |
-| Alesis iO14 / iO26 | Generic DICE enabled | Functional evidence needed |
+| Alesis iO14 / iO26 | Shared DICE enabled | Functional evidence needed |
 | MOTU 828mkII, UltraLite, 896HD, Traveler, 8pre | V2; original contributions by [@deweydb](https://github.com/deweydb) and [@Dreambrother7](https://github.com/Dreambrother7), [#114](https://github.com/mrmidi/ASFireWire/pull/114), later shared stack | All these FireWire identities are now enabled; they are not recognized-only. Individual model/rate tests needed |
 | MOTU 828mk3, 896mk3, Traveler-mk3 | V3 FireWire; shared stack. 828mk3 captures/contribution by [@cube666999](https://github.com/cube666999) in [#191](https://github.com/mrmidi/ASFireWire/pull/191) | Timing captures and superseded development work do not independently validate restored current-main behavior |
 | Original MOTU 828 / 896 | V1 enabled in current local source | Check exact installed build; older releases gated V1 validation. Hardware evidence needed |
 | Mackie Onyx 400F | Echo Fireworks, contribution by [@ottendorfcipher](https://github.com/ottendorfcipher), [#107](https://github.com/mrmidi/ASFireWire/pull/107) | EFC/HWINFO-gated 10×10 implementation; no audio result recorded |
 | Mackie Onyx-i Oxford run | AV/C, live 820i identity/format capture by [@ottendorfcipher](https://github.com/ottendorfcipher), [#100](https://github.com/mrmidi/ASFireWire/issues/100) | Captured identity/format is not a physical playback/capture test |
-| Mackie Onyx 1640i DICE run, Blackbird | Generic DICE enabled | Oxford 1640i is a different recognized-only entry; revision matters |
+| Mackie Onyx 1640i DICE run, Blackbird | Shared DICE enabled | Oxford 1640i is a different recognized-only entry; revision matters |
 | Weiss INT202 / INT203 | DICE, output-only HAL policy while wire transport remains duplex | No hardware validation; do not infer a working capture device from duplex packets |
 | Weiss Vesta, DAC2/Minerva, DAC202, Maya, MAN301 | Weiss DAC policy, output-only HAL exposure | Source enablement without device tests |
-| Weiss ADC2 / AFI1 | Generic DICE duplex | No hardware validation |
+| Weiss ADC2 / AFI1 | Shared DICE duplex | No hardware validation |
 | RME Fireface 400 | Vendor protocol, 48 kHz path | No recorded hardware run; FF800 playback does not validate FF400 |
 
 Generic AV/C best-effort publication derives capabilities from device discovery for
-uncatalogued BeBoB/Oxford units. Generic DICE also handles appropriately recognized
+uncatalogued BeBoB/Oxford units. Shared DICE handling also supports appropriately recognized
 Config ROM units. Neither path overrides firmware safety gates or guarantees sound.
 M-Audio special firmware deliberately bypasses generic AV/C probing; bootloader
 identities are not audio endpoints. FW410, Audiophile, Solo, Ozonic and NRV10 need
