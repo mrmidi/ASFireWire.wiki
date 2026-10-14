@@ -88,7 +88,7 @@ hardware evidence. See [[Device Compatibility|Device-Compatibility]] for both cl
 - `ASFW/`: Swift installer/control app and optional MCP diagnostics.
 - `ASFWDriver/`: C++ driver, protocol families, audio integration and user client.
 - `tests/` and `ASFWTests/`: host logic, fixtures and Swift tests.
-- `ADKVirtualAudioLab/`: isolated AudioDriverKit behavior/lifecycle lab.
+- The maintainer's isolated AudioDriverKit lab is local-only and intended for a separate project.
 - `tools/`: diagnostics, simulators and development utilities.
 - `documentation/fixtures/`: captured hardware reports and test evidence; implementation contracts live alongside source.
 - `project.yml`: source specification for the committed generated Xcode project.

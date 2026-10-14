@@ -39,8 +39,9 @@ or extend a mapped buffer's lifetime.
 
 See [[Architecture Overview|Architecture-Overview]],
 [AudioDeviceHost source](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp),
-[resolved configuration](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Runtime/ResolvedAudioConfiguration.hpp),
-and [AudioDriverKit lab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md).
+and [resolved configuration](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Runtime/ResolvedAudioConfiguration.hpp).
+The isolated AudioDriverKit lab is local-only, pending a separate project; it is not
+a dependency available in public checkouts.
 
 ## Historical semantic-graph design
 

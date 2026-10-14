@@ -13,7 +13,9 @@ matter more than adding code. Discuss substantial changes in an issue first.
 | Hardware evidence and reporting | [[Device Compatibility|Device-Compatibility]] · [[Reporting Issues|Reporting-Issues]] |
 | Engineering constraints | [CLAUDE.md](https://github.com/mrmidi/ASFireWire/blob/main/CLAUDE.md) |
 | Audio publication/recovery shell | [AudioDeviceHost source](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp) |
-| Empirical AudioDriverKit lab | [ADKVirtualAudioLab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md) |
+
+The isolated AudioDriverKit lab is retained locally for a separate project; it is not
+part of this checkout or required by the main build.
 
 The repository now retains only fixtures under `documentation/`. Earlier research can
 be inspected in Git history, but should not be treated as a current contract. Validate

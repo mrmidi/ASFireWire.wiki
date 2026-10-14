@@ -81,8 +81,9 @@ assuming Xcode made a distributable artifact.
 C++ host tests use `ASFW_HOST_TEST` and do not exercise real hardware or DriverKit
 service lifetime. Swift tests cover app behavior and decoding. `--commands` performs
 an Xcode build to emit compilation commands; it is not a read-only source scan.
-For empirical AudioDriverKit lifecycle questions, inspect
-[ADKVirtualAudioLab](https://github.com/mrmidi/ASFireWire/blob/main/ADKVirtualAudioLab/README.md).
+AudioDriverKit lifecycle questions require empirical validation, not an assumption
+from host tests or API signatures. The maintainer keeps an isolated local lab for this;
+it is no longer tracked here and is intended for a separate project.
 
 Read [CONTRIBUTING.md](https://github.com/mrmidi/ASFireWire/blob/main/CONTRIBUTING.md)
 and [[Architecture Overview|Architecture-Overview]] before changing shared behavior.
