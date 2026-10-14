@@ -1,6 +1,6 @@
 # Audio semantics and configuration
 
-Checked against local `main` on 14 October 2026. This page distinguishes the current
+Checked against published `main` (`c5d3b2f3`) on 14 October 2026. This page distinguishes the current
 production model from earlier semantic-graph research. It is developer documentation;
 use [[Device Compatibility|Device-Compatibility]] for functional hardware evidence.
 

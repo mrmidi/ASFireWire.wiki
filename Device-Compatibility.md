@@ -1,12 +1,12 @@
 # Device compatibility
 
 This is the detailed public compatibility reference. **Implementation** means the
-current local `main` source; **verification** means the reported function actually
+published repository `main` source; **verification** means the reported function actually
 worked on a particular device/configuration/build. They are different facts.
 
-Updated 14 October 2026 against local `main` (`99a1fbc0`) and the reports linked below.
-Some integrated source changes are not yet pushed; hosted-build results are labeled
-separately. Unknown build/revision information is stated rather than inferred.
+Updated 14 October 2026 against published `main` (`c5d3b2f3`) and the reports linked
+below. Hosted-build results are labeled separately. Unknown build/revision information
+is stated rather than inferred.
 
 ## Reading the evidence
 
@@ -79,9 +79,8 @@ still be limited by the build's validation policy or device-specific startup rul
 | Midas Venice F16 | Shared Venice definition, resolved reported geometry | No functional result recorded |
 | Alesis MultiMix 8/12/16 | Shared DICE identity; 12-input-unit capture | Range names are geometry-derived; no functional test recorded. MultiMix 16 multi-stream behavior needs its own test |
 | Alesis iO14 / iO26 | Shared DICE enabled | Functional evidence needed |
-| MOTU 828mkII, UltraLite, 896HD, Traveler, 8pre | V2; original contributions by [@deweydb](https://github.com/deweydb) and [@Dreambrother7](https://github.com/Dreambrother7), [#114](https://github.com/mrmidi/ASFireWire/pull/114), later shared stack | All these FireWire identities are now enabled; they are not recognized-only. Individual model/rate tests needed |
-| MOTU 828mk3, 896mk3, Traveler-mk3 | V3 FireWire; shared stack. 828mk3 captures/contribution by [@cube666999](https://github.com/cube666999) in [#191](https://github.com/mrmidi/ASFireWire/pull/191) | Timing captures and superseded development work do not independently validate restored current-main behavior |
-| Original MOTU 828 / 896 | V1 enabled in current local source | Check exact installed build; older releases gated V1 validation. Hardware evidence needed |
+| MOTU 828mkII, UltraLite, 896HD, Traveler, 8pre | V2; original contributions by [@deweydb](https://github.com/deweydb) and [@Dreambrother7](https://github.com/Dreambrother7), [#114](https://github.com/mrmidi/ASFireWire/pull/114), later shared stack | V2 identities are enabled in published source; individual model/rate tests needed |
+| MOTU 828mk3, 896mk3, Traveler-mk3 | V3 FireWire; shared stack. 828mk3 captures/contribution by [@cube666999](https://github.com/cube666999) in [#191](https://github.com/mrmidi/ASFireWire/pull/191) | Contribution/capture history is not a functional test of every model or rate |
 | Mackie Onyx 400F | Echo Fireworks, contribution by [@ottendorfcipher](https://github.com/ottendorfcipher), [#107](https://github.com/mrmidi/ASFireWire/pull/107) | EFC/HWINFO-gated 10×10 implementation; no audio result recorded |
 | Mackie Onyx-i Oxford run | AV/C, live 820i identity/format capture by [@ottendorfcipher](https://github.com/ottendorfcipher), [#100](https://github.com/mrmidi/ASFireWire/issues/100) | Captured identity/format is not a physical playback/capture test |
 | Mackie Onyx 1640i DICE run, Blackbird | Shared DICE enabled | Oxford 1640i is a different recognized-only entry; revision matters |
@@ -105,7 +104,7 @@ firmware handling not supplied by the current supported special-firmware path.
 | Mackie Onyx 1200F | Recognized Echo Fireworks identity, no enabled operational profile |
 | MOTU UltraLite-mk3 Hybrid, 828mk3 Hybrid, 896mk3 Hybrid | Hybrid identities recognized but disabled; FireWire-only mk3 results do not apply |
 | MOTU Audio Express, Track16, 4pre | Recognized without operational audio selection |
-| MOTU V4HD subdevices | Recognized identities without an audio model |
+| Original MOTU 828 / 896 | V1 audio is disabled by default in published source; a separate validation build flag exists |
 | M-Audio 1814 bootloader persona | Bootloader preparation only; operational firmware must appear before audio |
 
 ## DV camcorders (IEC 61883-2)
