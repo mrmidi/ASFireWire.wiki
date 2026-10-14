@@ -16,4 +16,4 @@
 - [[Audio Semantics|Audio-Semantics]]
 - [Contributing](https://github.com/mrmidi/ASFireWire/blob/main/CONTRIBUTING.md)
 
-[Downloads](https://www.asfw.net/install/) · [Website](https://www.asfw.net/)
+[Downloads](https://www.asfw.net/install/) · [Support development](https://www.asfw.net/support/) · [Website](https://www.asfw.net/)

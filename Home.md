@@ -3,6 +3,9 @@
 ASFireWire rebuilds FireWire (IEEE 1394) support removed in macOS Tahoe (26), using
 DriverKit for controllers, audio, and SBP-2/SCSI devices.
 
+ASFireWire stays free and open source so more people can keep useful hardware running.
+[Support the work behind it](https://www.asfw.net/support/).
+
 ## Users and hardware testers
 
 | I want to… | Resource |
