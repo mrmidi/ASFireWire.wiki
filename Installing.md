@@ -35,7 +35,7 @@ the app/download you intended to install, especially after an upgrade.
 
 If an old extension is still terminating, reboot and check again. See [[Troubleshooting]].
 
-## Experimental local and older unsigned builds
+## Local development and older unsigned builds
 
 Local builds and historical unsigned GitHub ZIPs are a separate development workflow.
 They do not inherit Developer ID signing, notarization, or SIP-enabled installation
@@ -47,14 +47,12 @@ mode. The current local signing configuration has unresolved caveats documented 
 [[Building and Signing|Building-and-Signing]]; it is not a validated universal recipe.
 Do not disable SIP or add boot arguments to repair a hosted signed-release failure.
 
-## Removal and recovery
+## Removal
 
 Use the ASFW app to deactivate the extension and verify the result with
 `systemextensionsctl list`. Follow the website guide for signed-build removal and
 its team/identifier-specific command. Do not manually delete `/Library/SystemExtensions`.
 
-Restore SIP after removing an experimental SIP-disabled installation. If normal boot
-fails, use Recovery appropriate to your Mac and seek help with the exact build and
-crash evidence. Recovery entry differs between Intel and Apple silicon.
+Restore SIP after removing a local SIP-disabled installation.
 
 See [[Reporting Issues|Reporting-Issues]] and [[Logging]] for installation diagnostics.

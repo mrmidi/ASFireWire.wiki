@@ -3,10 +3,6 @@
 ASFireWire rebuilds FireWire (IEEE 1394) support removed in macOS Tahoe (26), using
 DriverKit for controllers, audio, and SBP-2/SCSI devices.
 
-> [!WARNING]
-> Experimental low-level driver software. The hosted signed and notarized builds run
-> with SIP enabled, but can still crash macOS or cause a kernel panic. Use a test Mac.
-
 ## Users and hardware testers
 
 | I want to… | Resource |
@@ -16,7 +12,6 @@ DriverKit for controllers, audio, and SBP-2/SCSI devices.
 | Investigate a failure | [[Troubleshooting]] |
 | Send a useful hardware result or bug report | [[Reporting Issues|Reporting-Issues]] |
 | Export diagnostics and logs | [[Logging]] |
-| Understand host-controller matching | [[Adding a PCIe FireWire Card|Adding-a-PCIe-FireWire-Card]] |
 | Support independent development | [GitHub Sponsors](https://github.com/sponsors/mrmidi) · [Buy Me a Coffee](https://buymeacoffee.com/mistermidi) |
 
 ## Developers

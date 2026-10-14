@@ -6,7 +6,6 @@
 - [[Troubleshooting]]
 - [[Reporting Issues|Reporting-Issues]]
 - [[Logging]]
-- [[PCIe FireWire Cards|Adding-a-PCIe-FireWire-Card]]
 
 **Developers**
 

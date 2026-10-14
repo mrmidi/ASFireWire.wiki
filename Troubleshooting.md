@@ -35,8 +35,7 @@ does not see is a hardware/cabling issue before it is a driver issue.
 Check the matching rules for your exact build. Current `main` matches Agere vendor
 controllers of the FireWire OHCI class for the main service, while the SCSI HBA still
 matches only FW643. Other vendors do not match automatically. Matching permits testing;
-it does not verify a chipset. See
-[[Adding a PCIe FireWire Card|Adding-a-PCIe-FireWire-Card]].
+it does not verify a chipset. See [[Device Compatibility|Device-Compatibility]].
 
 **The app updated, but behavior and driver logs are unchanged**
 Compare the loaded driver build in `systemextensionsctl list` and startup logs with the
@@ -76,8 +75,8 @@ numbers.
 
 **"ASFW was enabled, but ASFWDriver did not attach to the FireWire PCI controller."**
 The extension loaded, but never bound to a controller. Usually the adapter is absent or
-asleep — reconnect it and retry. For a PCIe FireWire card, first inspect matching for that chipset; see
-[[Adding a PCIe FireWire card|Adding-a-PCIe-FireWire-Card]].
+asleep — reconnect it and retry. For a PCIe FireWire card, inspect the chipset matching
+notes in [[Device Compatibility|Device-Compatibility]].
 
 **"ASFW has an orphaned DriverKit server with no attached services."**
 A previous driver process is still registered but owns nothing — usually a teardown that
@@ -90,15 +89,6 @@ and confirm with `systemextensionsctl list` that no ASFW entry remains.
 **"A driver activation/deactivation request is already in progress."**
 Two install operations overlapped. Wait for the first to finish; the system-extension
 request is asynchronous and can take a few seconds while awaiting approval.
-
----
-
-## Boot problems
-
-If the Mac does not boot normally after a change, enter Recovery using the procedure
-for your Mac (Apple silicon: hold the power button → **Options**; Intel uses a different
-startup procedure). Use recovery guidance for the current macOS installation. Do not delete files from `/Library/SystemExtensions`
-manually.
 
 ---
 
