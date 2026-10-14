@@ -6,11 +6,11 @@ matter more than adding code. Discuss substantial changes in an issue first.
 
 | Topic | Resource |
 | --- | --- |
-| Build, signing caveats, host and Swift tests | [[Building and Signing|Building-and-Signing]] |
-| Layers, startup, recovery, and teardown | [[Architecture Overview|Architecture-Overview]] |
-| FireWire/OHCI background and references | [[FireWire Fundamentals|FireWire-Fundamentals]] |
-| Current audio model and historical semantic design | [[Audio Semantics|Audio-Semantics]] |
-| Hardware evidence and reporting | [[Device Compatibility|Device-Compatibility]] · [[Reporting Issues|Reporting-Issues]] |
+| Build, signing caveats, host and Swift tests | [Building and Signing](https://github.com/mrmidi/ASFireWire/wiki/Building-and-Signing) |
+| Layers, startup, recovery, and teardown | [Architecture Overview](https://github.com/mrmidi/ASFireWire/wiki/Architecture-Overview) |
+| FireWire/OHCI background and references | [FireWire Fundamentals](https://github.com/mrmidi/ASFireWire/wiki/FireWire-Fundamentals) |
+| Current audio model and historical semantic design | [Audio Semantics](https://github.com/mrmidi/ASFireWire/wiki/Audio-Semantics) |
+| Hardware evidence and reporting | [Device Compatibility](https://github.com/mrmidi/ASFireWire/wiki/Device-Compatibility) · [Reporting Issues](https://github.com/mrmidi/ASFireWire/wiki/Reporting-Issues) |
 | Engineering constraints | [CLAUDE.md](https://github.com/mrmidi/ASFireWire/blob/main/CLAUDE.md) |
 | Audio publication/recovery shell | [AudioDeviceHost source](https://github.com/mrmidi/ASFireWire/blob/main/ASFWDriver/Audio/Host/AudioDeviceHost.hpp) |
 

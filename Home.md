@@ -10,22 +10,22 @@ ASFireWire stays free and open source so more people can keep useful hardware ru
 
 | I want to… | Resource |
 | --- | --- |
-| Download and install the hosted build | [Website installation guide](https://www.asfw.net/install/) · [[Installing]] |
-| Check hardware and tested configurations | [[Device Compatibility|Device-Compatibility]] |
-| Investigate a failure | [[Troubleshooting]] |
-| Send a useful hardware result or bug report | [[Reporting Issues|Reporting-Issues]] |
-| Export diagnostics and logs | [[Logging]] |
+| Download and install the hosted build | [Website installation guide](https://www.asfw.net/install/) · [Installing](https://github.com/mrmidi/ASFireWire/wiki/Installing) |
+| Check hardware and tested configurations | [Device Compatibility](https://github.com/mrmidi/ASFireWire/wiki/Device-Compatibility) |
+| Investigate a failure | [Troubleshooting](https://github.com/mrmidi/ASFireWire/wiki/Troubleshooting) |
+| Send a useful hardware result or bug report | [Reporting Issues](https://github.com/mrmidi/ASFireWire/wiki/Reporting-Issues) |
+| Export diagnostics and logs | [Logging](https://github.com/mrmidi/ASFireWire/wiki/Logging) |
 | Support independent development | [GitHub Sponsors](https://github.com/sponsors/mrmidi) · [Buy Me a Coffee](https://buymeacoffee.com/mistermidi) |
 
 ## Developers
 
 | Topic | Resource |
 | --- | --- |
-| Start contributing | [[Development]] · [CONTRIBUTING.md](https://github.com/mrmidi/ASFireWire/blob/main/CONTRIBUTING.md) |
-| Build, sign, and run tests | [[Building and Signing|Building-and-Signing]] |
-| System architecture and boundaries | [[Architecture Overview|Architecture-Overview]] |
-| Protocol background and historical references | [[FireWire Fundamentals|FireWire-Fundamentals]] |
-| Audio configuration and semantic concepts | [[Audio Semantics|Audio-Semantics]] |
+| Start contributing | [Development](https://github.com/mrmidi/ASFireWire/wiki/Development) · [CONTRIBUTING.md](https://github.com/mrmidi/ASFireWire/blob/main/CONTRIBUTING.md) |
+| Build, sign, and run tests | [Building and Signing](https://github.com/mrmidi/ASFireWire/wiki/Building-and-Signing) |
+| System architecture and boundaries | [Architecture Overview](https://github.com/mrmidi/ASFireWire/wiki/Architecture-Overview) |
+| Protocol background and historical references | [FireWire Fundamentals](https://github.com/mrmidi/ASFireWire/wiki/FireWire-Fundamentals) |
+| Audio configuration and semantic concepts | [Audio Semantics](https://github.com/mrmidi/ASFireWire/wiki/Audio-Semantics) |
 | Release history | [CHANGELOG.md](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
 
 The website owns hosted-release download and installation details. This wiki owns

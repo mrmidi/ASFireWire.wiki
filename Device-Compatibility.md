@@ -32,7 +32,7 @@ build-specific history; naming fixes and audio results are recorded separately.
 | Apple Thunderbolt 3 → TB2 → FireWire 800 | Maintainer-tested reference chain, including M1 MacBook Air; other host results are configuration-specific | Requires actual Thunderbolt, not merely a USB-C connector |
 | Intel Macs | Contributor reported playback and analog input with Saffire Pro 40 on an iMac 13,1, OCLP setup, local/ad-hoc 0.5.0 build 14: [#193](https://github.com/mrmidi/ASFireWire/issues/193) | Does not validate every Intel Mac, patched OS, or the hosted Apple-silicon install guide |
 | Agere/Lucent OHCI PCIe controllers | Current main-service personality matches vendor `0x11c1` with FireWire OHCI class `0x0c0010` | Matching is not a hardware test; SCSI HBA still matches FW643 `0x590111c1` only |
-| Other PCIe OHCI vendors | Not automatically matched by those main-service rules | Include controller vendor/device IDs and the connection setup in [[Reporting Issues|Reporting-Issues]] |
+| Other PCIe OHCI vendors | Not automatically matched by those main-service rules | Include controller vendor/device IDs and the connection setup in [Reporting Issues](https://github.com/mrmidi/ASFireWire/wiki/Reporting-Issues) |
 
 ## Audio interfaces: functional reports
 
