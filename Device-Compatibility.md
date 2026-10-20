@@ -8,7 +8,7 @@ Updated 20 October 2026. The tested-device lists below record working reports an
 
 ## Reading the evidence
 
-The working lists record devices reported working, with a source where available. Models not listed here are unclassified. Submit new results using [[Reporting Issues|Reporting-Issues]] and [[Logging]].
+The working lists record devices reported working, with a source where available. If a model is not listed, there is no public report here yet; that does not mean it will not work. Try it and share what happens using [[Reporting Issues|Reporting-Issues]] and [[Logging]].
 
 ## Vendor FireWire control software
 
