@@ -32,55 +32,32 @@ build-specific history; naming fixes and audio results are recorded separately.
 
 ## Audio interfaces: reported working
 
-### Oxford / AV/C
+Devices are grouped by vendor. The chipset/family column is included where the current
+compatibility notes identify it; “Not recorded” means that detail has not been established
+here. Each entry below has a reported hardware result; links point to the available evidence.
 
-| Device | Evidence |
-| --- | --- |
-| Apogee Duet FireWire | [Changelog](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
-
-### BeBoB
-
-| Device | Evidence |
-| --- | --- |
-| TerraTec PHASE 88 Rack | [Changelog](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
-| M-Audio FireWire 1814 | [PR #143](https://github.com/mrmidi/ASFireWire/pull/143) |
-| M-Audio ProjectMix I/O | Contributor history in [issue #99](https://github.com/mrmidi/ASFireWire/issues/99) |
-
-### DICE / TCAT
-
-| Device | Evidence |
-| --- | --- |
-| Focusrite Saffire Pro 24 DSP | Maintainer testing |
-| Focusrite Saffire Pro 24 | [Issue #159](https://github.com/mrmidi/ASFireWire/issues/159) |
-| Focusrite Saffire Pro 40, TCD2220 | [Issue #193](https://github.com/mrmidi/ASFireWire/issues/193); contributor reports |
-| Alesis iO\|26 | [Issue #211](https://github.com/mrmidi/ASFireWire/issues/211) |
-| PreSonus StudioLive 16.0.2 | Contributor report by [@klochowicz](https://github.com/klochowicz) |
-| PreSonus StudioLive 32.4.2 AI | [Issue #190](https://github.com/mrmidi/ASFireWire/issues/190) |
-| PreSonus FireStudio 2626 | [Issue #189](https://github.com/mrmidi/ASFireWire/issues/189) |
-| Midas Venice F32 | Contributor report by [@alicankaralar](https://github.com/alicankaralar) |
-| Midas Venice F24 | Community-reported working; source not linked |
-| Avid Mbox Pro, 3rd generation | [PR #162](https://github.com/mrmidi/ASFireWire/pull/162) |
-| Mackie Onyx 1640i, serial 204 | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
-
-### MOTU V3
-
-| Device | Evidence |
-| --- | --- |
-| UltraLite-mk3 FireWire | [Issue #192](https://github.com/mrmidi/ASFireWire/issues/192) |
-
-### RME
-
-| Device | Evidence |
-| --- | --- |
-| Fireface 400 | [Issue #211](https://github.com/mrmidi/ASFireWire/issues/211) |
-| Fireface 800 | Community report on Discord; [PR #196](https://github.com/mrmidi/ASFireWire/pull/196) |
-
-### Prism Sound
-
-| Device | Evidence |
-| --- | --- |
-| Orpheus | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
-| ADA-8XR | [PR #210](https://github.com/mrmidi/ASFireWire/pull/210) |
+| Vendor | Device | Chipset / family | Evidence |
+| --- | --- | --- | --- |
+| Alesis | iO\|26 | DICE / TCAT | [Issue #211](https://github.com/mrmidi/ASFireWire/issues/211) |
+| Apogee | Duet FireWire | Oxford AV/C | [Changelog](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
+| Avid | Mbox Pro, 3rd generation | DICE / TCAT | [PR #162](https://github.com/mrmidi/ASFireWire/pull/162) |
+| Focusrite | Saffire Pro 24 DSP | DICE / TCAT | Maintainer testing |
+| Focusrite | Saffire Pro 24 | DICE / TCAT | [Issue #159](https://github.com/mrmidi/ASFireWire/issues/159) |
+| Focusrite | Saffire Pro 40, TCD2220 | DICE / TCAT | [Issue #193](https://github.com/mrmidi/ASFireWire/issues/193); contributor reports |
+| Mackie | Onyx 1640i, serial 204 | Not recorded | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
+| M-Audio | FireWire 1814 | BeBoB | [PR #143](https://github.com/mrmidi/ASFireWire/pull/143) |
+| M-Audio | ProjectMix I/O | BeBoB | Contributor history in [issue #99](https://github.com/mrmidi/ASFireWire/issues/99) |
+| Midas | Venice F24 | Not recorded | Community-reported working; source not linked |
+| Midas | Venice F32 | DICE / TCAT | Contributor report by [@alicankaralar](https://github.com/alicankaralar) |
+| MOTU | UltraLite-mk3 FireWire | MOTU V3 | [Issue #192](https://github.com/mrmidi/ASFireWire/issues/192) |
+| PreSonus | StudioLive 16.0.2 | DICE / TCAT | Contributor report by [@klochowicz](https://github.com/klochowicz) |
+| PreSonus | StudioLive 32.4.2 AI | DICE / TCAT | [Issue #190](https://github.com/mrmidi/ASFireWire/issues/190) |
+| PreSonus | FireStudio 2626 | DICE / TCAT | [Issue #189](https://github.com/mrmidi/ASFireWire/issues/189) |
+| Prism Sound | Orpheus | Not recorded | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
+| Prism Sound | ADA-8XR | Not recorded | [PR #210](https://github.com/mrmidi/ASFireWire/pull/210) |
+| RME | Fireface 400 | Not recorded | [Issue #211](https://github.com/mrmidi/ASFireWire/issues/211) |
+| RME | Fireface 800 | Not recorded | Community report on Discord; [PR #196](https://github.com/mrmidi/ASFireWire/pull/196) |
+| TerraTec | PHASE 88 Rack | BeBoB | [Changelog](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
 
 ## DV camcorders (IEC 61883-2)
 
