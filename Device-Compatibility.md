@@ -32,25 +32,25 @@ build-specific history; naming fixes and audio results are recorded separately.
 
 ## Audio interfaces: reported working
 
-This table records devices with real-hardware test reports; it is not a prediction or a complete compatibility list. An unlisted device may work, particularly if it uses a supported protocol family, but it needs a real test before it can be listed. Devices are grouped by vendor. DICE covers many ASIC models. The column names a specific ASIC only where the available evidence identifies it; otherwise it says that the device uses the DICE protocol and marks the ASIC model unconfirmed. Links point to the available test evidence.
+This table records devices with real-hardware test reports; it is not a prediction or a complete compatibility list. An unlisted device may work, particularly if it uses a supported protocol family, but it needs a real test before it can be listed. Devices are grouped by vendor. DICE is a chip family with multiple ASIC models. The column names a specific ASIC only where the available evidence identifies it; otherwise it marks the exact model unconfirmed. Linux documents variants including DICE-II, TCD2210 (Mini), and TCD2220 (Junior) in its [FireWire sound driver list](https://github.com/torvalds/linux/blob/master/sound/firewire/Kconfig). Links point to the available test evidence.
 
 | Vendor | Device | ASIC / FireWire protocol | Evidence |
 | --- | --- | --- | --- |
 | Alesis | iO\|26 | DICE II JET | [Issue #211](https://github.com/mrmidi/ASFireWire/issues/211) |
 | Apogee | Duet FireWire | Oxford AV/C | [Changelog](https://github.com/mrmidi/ASFireWire/blob/main/CHANGELOG.md) |
-| Avid | Mbox Pro, 3rd generation | DICE protocol; ASIC model unconfirmed | [PR #162](https://github.com/mrmidi/ASFireWire/pull/162) |
+| Avid | Mbox Pro, 3rd generation | DICE ASIC family; exact model unconfirmed | [PR #162](https://github.com/mrmidi/ASFireWire/pull/162) |
 | Focusrite | Saffire Pro 24 DSP | TCD2210 · DICE Mini | Maintainer testing |
-| Focusrite | Saffire Pro 24 | DICE protocol; ASIC model unconfirmed | [Issue #159](https://github.com/mrmidi/ASFireWire/issues/159) |
+| Focusrite | Saffire Pro 24 | DICE ASIC family; exact model unconfirmed | [Issue #159](https://github.com/mrmidi/ASFireWire/issues/159) |
 | Focusrite | Saffire Pro 40, TCD2220 | TCD2220 · DICE Junior | [Issue #193](https://github.com/mrmidi/ASFireWire/issues/193); contributor reports |
-| Mackie | Onyx 1640i, serial 204 | DICE protocol; ASIC model unconfirmed (serial 204 run) | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
+| Mackie | Onyx 1640i, serial 204 | DICE ASIC family; exact model unconfirmed (serial 204 run) | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
 | M-Audio | FireWire 1814 | BeBoB | [PR #143](https://github.com/mrmidi/ASFireWire/pull/143) |
 | M-Audio | ProjectMix I/O | BeBoB | Contributor history in [issue #99](https://github.com/mrmidi/ASFireWire/issues/99) |
-| Midas | Venice F24 | DICE protocol; ASIC model unconfirmed | Community-reported working; source not linked |
-| Midas | Venice F32 | DICE protocol; ASIC model unconfirmed | Contributor report by [@alicankaralar](https://github.com/alicankaralar) |
+| Midas | Venice F24 | DICE ASIC family; exact model unconfirmed | Community-reported working; source not linked |
+| Midas | Venice F32 | DICE ASIC family; exact model unconfirmed | Contributor report by [@alicankaralar](https://github.com/alicankaralar) |
 | MOTU | UltraLite-mk3 FireWire | MOTU V3 | [Issue #192](https://github.com/mrmidi/ASFireWire/issues/192) |
-| PreSonus | StudioLive 16.0.2 | DICE protocol; ASIC model unconfirmed | Contributor report by [@klochowicz](https://github.com/klochowicz) |
-| PreSonus | StudioLive 32.4.2 AI | DICE protocol; ASIC model unconfirmed | [Issue #190](https://github.com/mrmidi/ASFireWire/issues/190) |
-| PreSonus | FireStudio 2626 | DICE protocol; ASIC model unconfirmed | [Issue #189](https://github.com/mrmidi/ASFireWire/issues/189) |
+| PreSonus | StudioLive 16.0.2 | DICE ASIC family; exact model unconfirmed | Contributor report by [@klochowicz](https://github.com/klochowicz) |
+| PreSonus | StudioLive 32.4.2 AI | DICE ASIC family; exact model unconfirmed | [Issue #190](https://github.com/mrmidi/ASFireWire/issues/190) |
+| PreSonus | FireStudio 2626 | DICE ASIC family; exact model unconfirmed | [Issue #189](https://github.com/mrmidi/ASFireWire/issues/189) |
 | Prism Sound | Orpheus | BeBoB (BridgeCo) | [Gearspace hardware-testing thread](https://gearspace.com/threads/firewire-audio-on-macos-tahoe-looking-for-hardware-testers.1469535/) |
 | Prism Sound | ADA-8XR | BeBoB (BridgeCo) | [PR #210](https://github.com/mrmidi/ASFireWire/pull/210) |
 | RME | Fireface 400 | RME Fireface protocol | [Issue #211](https://github.com/mrmidi/ASFireWire/issues/211) |
